@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<style>
+:root{color-scheme:light}
+body{margin:0;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>MAC CCTV Security Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Share+Tech+Mono&family=Source+Sans+3:wght@400;500;600&display=swap">
+<style>
+/* ---------- tokens: light ---------- */
+:root{
+  --bg:#FFFFFF;
+  --surface:#F5F4F5;
+  --surface-2:#EBEAEC;
+  --ink:#131316;
+  --ink-2:#56565E;
+  --rule:#DCDBDF;
+  --rule-strong:#BEBDC4;
+  --red:#CE1B24;
+  --red-ink:#FFFFFF;
+  --red-soft:rgba(206,27,36,.09);
+  --wa:#1EA855;
+  --wa-ink:#FFFFFF;
+  --ok:#17913F;
+  /* console stays dark in both themes — it is a monitor */
+  --console:#0C0D10;
+  --console-2:#16181D;
+  --console-ink:#F2F2F4;
+  --console-ink-2:#9A9CA6;
+  --console-rule:#262930;
+  --lift:0 1px 0 var(--rule),0 12px 28px rgba(19,19,22,.08);
+  --maxw:1150px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C0D10;
+    --surface:#15171B;
+    --surface-2:#1E2026;
+    --ink:#F1F1F3;
+    --ink-2:#9FA1AA;
+    --rule:#262930;
+    --rule-strong:#3A3E47;
+    --red:#F0363F;
+    --red-ink:#1A0406;
+    --red-soft:rgba(240,54,63,.13);
+    --ok:#3FCB72;
+    --lift:0 1px 0 var(--rule),0 12px 30px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C0D10;
+  --surface:#15171B;
+  --surface-2:#1E2026;
+  --ink:#F1F1F3;
+  --ink-2:#9FA1AA;
+  --rule:#262930;
+  --rule-strong:#3A3E47;
+  --red:#F0363F;
+  --red-ink:#1A0406;
+  --red-soft:rgba(240,54,63,.13);
+  --ok:#3FCB72;
+  --lift:0 1px 0 var(--rule),0 12px 30px rgba(0,0,0,.5);
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.display{
+  font-family:"Saira Condensed","Helvetica Neue Condensed",Arial,sans-serif;
+  font-weight:700;line-height:1.02;letter-spacing:.004em;text-wrap:balance;margin:0;
+  text-transform:uppercase;
+}
+h1{font-size:clamp(42px,7.2vw,80px)}
+h2{font-size:clamp(30px,4.3vw,48px)}
+h3{font-size:21px;line-height:1.14}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.osd{font-family:"Share Tech Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.eyebrow{
+  font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--red);
+}
+.lede{color:var(--ink-2);font-size:17.5px;max-width:62ch}
+:where(a,button,input,select,summary,[tabindex]):focus-visible{
+  outline:2.5px solid var(--red);outline-offset:3px;border-radius:2px;
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 22px;border-radius:2px;border:1.5px solid transparent;cursor:pointer;
+  font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:16.5px;
+  letter-spacing:.055em;text-transform:uppercase;text-decoration:none;
+  transition:transform .14s ease,background-color .14s ease,border-color .14s ease,color .14s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-red{background:var(--red);color:var(--red-ink)}
+.btn-red:hover{background:#B0151D}
+.btn-wa{background:var(--wa);color:var(--wa-ink)}
+.btn-wa:hover{background:#17924A}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* ---------- ribbon / rules ---------- */
+.demobar{
+  background:var(--console);color:var(--console-ink-2);
+  font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.06em;
+  text-align:center;padding:9px 16px;line-height:1.4;
+}
+.redline{height:4px;background:var(--red)}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.mark{
+  width:42px;height:42px;flex:none;border-radius:50%;background:var(--console);
+  display:grid;place-items:center;border:2px solid var(--red);
+}
+.mark i{display:block;width:13px;height:13px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(206,27,36,.25)}
+.brandname{font-family:"Saira Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:21px;line-height:1.05;letter-spacing:.02em}
+.brandsub{font-family:"Share Tech Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.nav{display:flex;align-items:center;gap:24px}
+.nav a{
+  text-decoration:none;font-size:14px;font-weight:600;color:var(--ink-2);
+  text-transform:uppercase;letter-spacing:.07em;padding:5px 0;border-bottom:2px solid transparent;
+}
+.nav a:hover,.nav a.active{color:var(--ink);border-bottom-color:var(--red)}
+.top .btn{padding:10px 16px;font-size:15px}
+.burger{
+  display:none;background:var(--surface);border:1px solid var(--rule-strong);border-radius:2px;
+  width:44px;height:44px;cursor:pointer;color:var(--ink);align-items:center;justify-content:center;
+}
+.burger span{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+@media (max-width:960px){
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);
+    border-bottom:1px solid var(--rule);flex-direction:column;align-items:stretch;gap:0;padding:4px 22px 14px}
+  .nav.open{display:flex}
+  .nav a{padding:13px 0;border-bottom:1px solid var(--rule)}
+  .burger{display:inline-flex}
+  .top .btn-wa{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{background:var(--bg);border-top:0}
+.hero .wrap{padding-top:56px;padding-bottom:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:46px;align-items:center}
+.hero h1{margin:14px 0 0}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .lede{margin-top:20px}
+.herocta{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tag{
+  font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  padding:7px 11px;border:1px solid var(--rule-strong);border-radius:2px;color:var(--ink-2);
+}
+@media (max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:36px}}
+
+/* ---------- console panel ---------- */
+.console{
+  background:var(--console);border:1px solid var(--console-rule);border-radius:4px;
+  overflow:hidden;color:var(--console-ink);box-shadow:0 18px 44px rgba(0,0,0,.28);
+}
+.chead{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;
+  background:var(--console-2);border-bottom:1px solid var(--console-rule);
+  font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.09em;color:var(--console-ink-2);
+}
+.rec{display:inline-flex;align-items:center;gap:7px;color:var(--red)}
+.rec i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.6s steps(1,end) infinite}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.18}}
+.chead .clock{margin-left:auto}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--console-rule)}
+.ch{
+  position:relative;background:var(--console-2);aspect-ratio:4/3;overflow:hidden;
+  display:grid;place-content:center;gap:7px;text-align:center;padding:14px;
+}
+.ch::before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to right,rgba(255,255,255,.045) 0 1px,transparent 1px 100%) 0 0/26px 26px,
+    linear-gradient(to bottom,rgba(255,255,255,.045) 0 1px,transparent 1px 100%) 0 0/26px 26px;
+}
+.ch .lens{
+  position:relative;width:46px;height:46px;border-radius:50%;margin:0 auto;
+  border:2px solid var(--console-rule);display:grid;place-items:center;
+}
+.ch .lens::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--red);opacity:.85}
+.ch .tag2{position:relative;font-family:"Share Tech Mono",monospace;font-size:11.5px;letter-spacing:.09em;color:var(--console-ink-2)}
+.ch .cam{position:relative;font-family:"Saira Condensed",sans-serif;font-weight:600;text-transform:uppercase;font-size:14.5px;letter-spacing:.05em}
+.ch .no{position:absolute;top:8px;left:10px;font-family:"Share Tech Mono",monospace;font-size:11px;color:var(--console-ink-2)}
+.ch .ts{position:absolute;bottom:8px;right:10px;font-family:"Share Tech Mono",monospace;font-size:11px;color:var(--console-ink-2)}
+.cfoot{
+  display:flex;flex-wrap:wrap;gap:14px;padding:12px 14px;border-top:1px solid var(--console-rule);
+  background:var(--console-2);font-family:"Share Tech Mono",monospace;font-size:11.5px;color:var(--console-ink-2);
+}
+.cfoot b{color:var(--ok);font-weight:400}
+
+/* ---------- sections ---------- */
+section{padding:74px 0;border-top:1px solid var(--rule)}
+.band{background:var(--surface)}
+.sechead{display:grid;gap:14px;margin-bottom:38px;max-width:70ch}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:3px;box-shadow:var(--lift)}
+.band .card{background:var(--bg)}
+.svc{padding:22px;display:flex;flex-direction:column;gap:11px;position:relative}
+.svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);opacity:0;transition:opacity .15s ease}
+.svc:hover::before{opacity:1}
+.svcicon{width:40px;height:40px;border-radius:2px;background:var(--red-soft);color:var(--red);display:grid;place-items:center}
+.svcicon svg{width:21px;height:21px}
+.svc p{color:var(--ink-2);font-size:15.5px}
+.svc ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14.5px;display:grid;gap:3px}
+.svc .ask{
+  margin-top:auto;padding-top:13px;border-top:1px solid var(--rule);text-decoration:none;
+  font-family:"Saira Condensed",sans-serif;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;font-size:14.5px;color:var(--red);
+}
+.svc .ask:hover{text-decoration:underline}
+@media (max-width:920px){.services{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.services{grid-template-columns:1fr}}
+
+/* brands */
+.brands{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.brandchip{
+  font-family:"Saira Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+  font-size:16px;padding:9px 16px;border:1.5px solid var(--rule-strong);border-radius:2px;
+}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.step{background:var(--bg);padding:22px 20px;display:grid;gap:9px;align-content:start}
+.step .n{
+  width:30px;height:30px;border-radius:2px;display:grid;place-items:center;background:var(--red);color:var(--red-ink);
+  font-family:"Share Tech Mono",monospace;font-size:13px;
+}
+.step h3{font-size:17px}
+.step p{font-size:14.5px;color:var(--ink-2)}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* work wall */
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--console-rule);border:1px solid var(--console-rule);border-radius:3px;overflow:hidden}
+.note{margin-top:18px;font-size:14.5px;color:var(--ink-2);max-width:68ch}
+
+/* planner */
+.planner{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+.form{padding:24px}
+.fieldset{border:0;margin:0 0 22px;padding:0}
+.fieldset:last-of-type{margin-bottom:0}
+.flabel{display:block;font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-2);margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:0;height:0}
+.opt span{
+  display:inline-block;padding:9px 14px;border:1.5px solid var(--rule-strong);border-radius:2px;
+  font-size:14.5px;font-weight:600;cursor:pointer;background:var(--bg);
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease;
+}
+.opt input:checked + span{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.opt input:focus-visible + span{outline:2.5px solid var(--red);outline-offset:3px}
+.rangerow{display:flex;align-items:center;gap:16px}
+.rangerow input[type=range]{flex:1;accent-color:var(--red)}
+.rangeval{
+  font-family:"Share Tech Mono",monospace;font-size:26px;min-width:42px;text-align:right;color:var(--red);
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:7px;font-size:14.5px}
+.field input,.field select{
+  width:100%;padding:12px 13px;border:1.5px solid var(--rule-strong);border-radius:2px;
+  background:var(--bg);color:var(--ink);font:inherit;font-size:15.5px;
+}
+.result{position:sticky;top:88px;overflow:hidden}
+.result .rhead{padding:13px 16px;background:var(--console);color:var(--console-ink-2);
+  font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.1em;display:flex;justify-content:space-between;gap:10px}
+.spec{display:grid;gap:1px;background:var(--rule);border-bottom:1px solid var(--rule)}
+.specrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;background:var(--bg);padding:13px 16px}
+.specrow dt{font-size:14px;color:var(--ink-2)}
+.specrow dd{margin:0;font-family:"Saira Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:17px;letter-spacing:.03em;text-align:right}
+.bubble{
+  margin:16px;padding:13px 15px;border-radius:2px 12px 12px 12px;background:var(--surface-2);
+  border:1px solid var(--rule);font-size:15px;line-height:1.55;white-space:pre-wrap;
+}
+.sendrow{display:grid;gap:9px;padding:0 16px 16px}
+.sendrow .btn{width:100%}
+.sendnote{font-size:13px;color:var(--ink-2);padding:0 16px 18px;margin-top:-4px}
+@media (max-width:920px){.planner{grid-template-columns:1fr}.result{position:static}.grid2{grid-template-columns:1fr}}
+
+/* contact list */
+.contactlist{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--rule);
+  border:1px solid var(--rule);border-radius:3px;overflow:hidden;max-width:560px}
+.contactlist a{display:flex;align-items:center;gap:13px;background:var(--bg);padding:14px 15px;text-decoration:none}
+.contactlist a:hover{background:var(--surface-2)}
+.contactlist .ic{width:36px;height:36px;flex:none;border-radius:2px;display:grid;place-items:center;background:var(--red-soft);color:var(--red)}
+.contactlist .ic svg{width:18px;height:18px}
+.contactlist .lbl{font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.contactlist .val{font-weight:600;font-size:15.5px;word-break:break-word}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:880px}
+.q{background:var(--bg);border:1px solid var(--rule);border-radius:3px}
+.q summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;gap:14px;align-items:center;
+  font-family:"Saira Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:18px}
+.q summary::-webkit-details-marker{display:none}
+.q summary::after{content:"+";margin-left:auto;color:var(--red);font-family:"Share Tech Mono",monospace;font-size:20px;line-height:1}
+.q[open] summary::after{content:"\2013"}
+.q p{padding:0 18px 17px;color:var(--ink-2);font-size:15.5px;max-width:68ch}
+
+/* final + footer */
+.final{background:var(--console);color:var(--console-ink)}
+.final h2{color:var(--console-ink)}
+.final p{color:var(--console-ink-2);margin-top:14px;max-width:56ch}
+.final .cta{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+.final .btn-ghost{color:var(--console-ink);border-color:rgba(255,255,255,.3)}
+.final .btn-ghost:hover{border-color:var(--console-ink)}
+footer{background:var(--bg);border-top:1px solid var(--rule);padding:26px 0 96px;font-size:14px;color:var(--ink-2)}
+footer .wrap{display:grid;gap:8px}
+footer strong{color:var(--ink)}
+footer a{color:var(--ink)}
+
+/* sticky bar + float */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;gap:9px;padding:9px 12px;
+  background:var(--surface);border-top:1px solid var(--rule)}
+.bar .btn{flex:1;padding:14px 8px}
+@media (max-width:760px){.bar{display:flex}}
+.float{position:fixed;right:22px;bottom:22px;z-index:45;width:58px;height:58px;border-radius:50%;
+  background:var(--wa);color:var(--wa-ink);display:grid;place-items:center;text-decoration:none;
+  box-shadow:0 8px 22px rgba(30,168,85,.4)}
+.float svg{width:29px;height:29px}
+.float:hover{background:#17924A}
+@media (max-width:760px){.float{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demobar">DEMO PREVIEW // MAC CCTV SECURITY SOLUTIONS // PREPARED BY I.S.O. INTEGRATION SYSTEMS // 25 NOV 2026</div>
+<div class="redline"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark"><i></i></span>
+      <span>
+        <span class="brandname">MAC CCTV</span><br>
+        <span class="brandsub">Security Solutions &middot; Kempton Park</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#work">Installations</a>
+      <a href="#planner">Plan my system</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/27745415430?text=Hi%20MAC%20CCTV%2C%20I%27d%20like%20a%20free%20site%20survey">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.87.85-.87 2.07s.9 2.4 1.02 2.56c.12.17 1.76 2.68 4.25 3.76.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+      074 541 5430
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Kempton Park &middot; Glen Marais &middot; East Rand</p>
+      <h1>See everything.<br><em>Miss nothing.</em></h1>
+      <p class="lede">CCTV, alarms, access control and electric fencing installed for homes and businesses across Kempton Park and greater Johannesburg &mdash; with the site survey, assessment and quote free before you commit to anything.</p>
+      <div class="herocta">
+        <a class="btn btn-wa" href="https://wa.me/27745415430?text=Hi%20MAC%20CCTV%2C%20I%27d%20like%20a%20free%20site%20survey">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.87.85-.87 2.07s.9 2.4 1.02 2.56c.12.17 1.76 2.68 4.25 3.76.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+          WhatsApp us
+        </a>
+        <a class="btn btn-ghost" href="#planner">Plan my system</a>
+      </div>
+      <div class="trust">
+        <span class="tag">Free site survey</span>
+        <span class="tag">Free assessment &amp; quote</span>
+        <span class="tag">Dahua &middot; Hikvision &middot; HiLook</span>
+        <span class="tag">View on your phone</span>
+      </div>
+    </div>
+
+    <div class="console" aria-label="Example camera layout">
+      <div class="chead">
+        <span class="rec"><i></i>REC</span>
+        <span>MAC-NVR-01</span>
+        <span class="clock osd" id="clock">--:--:--</span>
+      </div>
+      <div class="cgrid">
+        <div class="ch"><span class="no">CH01</span><span class="lens"></span><span class="cam">Front gate</span><span class="tag2">2 MP &middot; night vision</span><span class="ts osd" data-ts></span></div>
+        <div class="ch"><span class="no">CH02</span><span class="lens"></span><span class="cam">Driveway</span><span class="tag2">Number-plate view</span><span class="ts osd" data-ts></span></div>
+        <div class="ch"><span class="no">CH03</span><span class="lens"></span><span class="cam">Back yard</span><span class="tag2">Motion alerts</span><span class="ts osd" data-ts></span></div>
+        <div class="ch"><span class="no">CH04</span><span class="lens"></span><span class="cam">Side passage</span><span class="tag2">Wi-Fi camera</span><span class="ts osd" data-ts></span></div>
+      </div>
+      <div class="cfoot">
+        <span>STATUS <b>ONLINE</b></span>
+        <span>REMOTE VIEW <b>ENABLED</b></span>
+        <span>STORAGE <b>RECORDING</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="band">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="eyebrow">What we install</p>
+      <h2>One company for the whole property</h2>
+      <p class="lede">Cameras, alarms, gates and fencing fitted by the same team &mdash; so nothing is left for someone else to come and finish.</p>
+    </div>
+    <div class="services">
+      <article class="card svc">
+        <span class="svcicon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5 17 3l1 3.9-14 3.5L3 6.5Zm1.6 5.6 12.9-3.2.5 2-5.2 1.3 1.3 5.1-2 .5-1.3-5.1-5.2 1.3-1-1.9Zm13.9-1.9 2.5-.6.6 2.4-2.5.6-.6-2.4ZM6 17h9v2H6v-2Z"/></svg></span>
+        <h3>CCTV installation</h3>
+        <p>IP, analogue, TVI, CVI and AHD systems sized to the property &mdash; not a box of cameras pointed at the wrong things.</p>
+        <ul><li>Dahua, Hikvision, HiLook</li><li>Day and night cameras</li><li>Recorder and storage setup</li></ul>
+        <a class="ask" href="#planner" data-pick="CCTV cameras">Plan a camera system &rarr;</a>
+      </article>
+      <article class="card svc">
+        <span class="svcicon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7v4.3l-1.7 3A1 1 0 0 0 4.2 18H8a4 4 0 0 0 8 0h3.8a1 1 0 0 0 .9-1.5l-1.7-3V9a7 7 0 0 0-7-7Zm0 18a2 2 0 0 1-2-2h4a2 2 0 0 1-2 2Z"/></svg></span>
+        <h3>Alarm systems</h3>
+        <p>Alarms that alert you the moment something trips, inside or outside the building.</p>
+        <ul><li>Indoor &amp; outdoor beams</li><li>Panic buttons</li><li>Immediate alerts to your phone</li></ul>
+        <a class="ask" href="#planner" data-pick="Alarm system">Ask about alarms &rarr;</a>
+      </article>
+      <article class="card svc">
+        <span class="svcicon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Zm3 4a2 2 0 0 1 1 3.7V20h-2v-2.3A2 2 0 0 1 12 14Z"/></svg></span>
+        <h3>Access control</h3>
+        <p>Control who gets in and keep a record of it &mdash; for offices, complexes and yards.</p>
+        <ul><li>Keypads &amp; tag readers</li><li>Door &amp; gate release</li><li>Entry records</li></ul>
+        <a class="ask" href="#planner" data-pick="Access control">Ask about access control &rarr;</a>
+      </article>
+      <article class="card svc">
+        <span class="svcicon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20V9l6-4 6 4v11h-2v-9l-4-2.7L5 11v9H3Zm14 0V9.5l4 2.6V20h-4ZM7 13h4v2H7v-2Zm0 4h4v2H7v-2Z"/></svg></span>
+        <h3>Gate automation</h3>
+        <p>New motors fitted and tired ones repaired, so the gate opens every time you arrive home.</p>
+        <ul><li>Sliding &amp; swing gates</li><li>Garage door motors</li><li>Remotes &amp; repairs</li></ul>
+        <a class="ask" href="#planner" data-pick="Gate automation">Ask about gates &rarr;</a>
+      </article>
+      <article class="card svc">
+        <span class="svcicon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h2v18H4V3Zm14 0h2v18h-2V3ZM7 6h10v2H7V6Zm0 5h10v2H7v-2Zm0 5h10v2H7v-2Z"/></svg></span>
+        <h3>Electric fencing</h3>
+        <p>Installations and repairs on the perimeter &mdash; the line that stops a problem before it reaches the house.</p>
+        <ul><li>Wall-top &amp; free-standing</li><li>Energiser replacement</li><li>Fault finding &amp; repairs</li></ul>
+        <a class="ask" href="#planner" data-pick="Electric fencing">Ask about fencing &rarr;</a>
+      </article>
+      <article class="card svc">
+        <span class="svcicon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2Zm0 17H7V5h10v13Zm-5 3.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z"/></svg></span>
+        <h3>Wi-Fi, 4G &amp; solar cameras</h3>
+        <p>Cameras where there is no cable and no power &mdash; plots, sites and outbuildings, viewed from your phone.</p>
+        <ul><li>Wi-Fi &amp; 4G cameras</li><li>Solar-powered units</li><li>Remote view setup</li></ul>
+        <a class="ask" href="#planner" data-pick="Wi-Fi / 4G / solar cameras">Ask about off-grid cameras &rarr;</a>
+      </article>
+    </div>
+    <div class="brands" aria-label="Brands installed">
+      <span class="brandchip">Dahua</span>
+      <span class="brandchip">Hikvision</span>
+      <span class="brandchip">HiLook</span>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="eyebrow">How it works</p>
+      <h2>Four steps, free until you say go</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>You message us</h3><p>WhatsApp, call or email with the address and what you want covered.</p></div>
+      <div class="step"><span class="n">2</span><h3>Free site survey</h3><p>We walk the property, check the weak points, cable routes and power.</p></div>
+      <div class="step"><span class="n">3</span><h3>Free written quote</h3><p>Equipment, camera positions and price in writing. No charge, no obligation.</p></div>
+      <div class="step"><span class="n">4</span><h3>Install &amp; hand over</h3><p>Fitted, tested, and set up on your phone before we leave the site.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="band">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="eyebrow">Installations</p>
+      <h2>Recent work</h2>
+      <p class="lede">Photos of your own installations go in these channels &mdash; the quickest way to show a homeowner what they are paying for.</p>
+    </div>
+    <div class="wall">
+      <div class="ch"><span class="no">CH01</span><span class="lens"></span><span class="cam">Residential &mdash; 4 camera</span><span class="tag2">Photo slot</span><span class="ts osd" data-ts></span></div>
+      <div class="ch"><span class="no">CH02</span><span class="lens"></span><span class="cam">Business &mdash; 8 camera</span><span class="tag2">Photo slot</span><span class="ts osd" data-ts></span></div>
+      <div class="ch"><span class="no">CH03</span><span class="lens"></span><span class="cam">Electric fence</span><span class="tag2">Photo slot</span><span class="ts osd" data-ts></span></div>
+      <div class="ch"><span class="no">CH04</span><span class="lens"></span><span class="cam">Gate motor</span><span class="tag2">Photo slot</span><span class="ts osd" data-ts></span></div>
+      <div class="ch"><span class="no">CH05</span><span class="lens"></span><span class="cam">Access control</span><span class="tag2">Photo slot</span><span class="ts osd" data-ts></span></div>
+      <div class="ch"><span class="no">CH06</span><span class="lens"></span><span class="cam">Recorder &amp; cabling</span><span class="tag2">Photo slot</span><span class="ts osd" data-ts></span></div>
+    </div>
+    <p class="note">Nothing here is invented on your behalf. Send six photos of completed installations &mdash; phone photos are fine &mdash; and these become your real portfolio. The same goes for reviews: three real customer reviews, or your Google listing connected, and a reviews section goes in here.</p>
+  </div>
+</section>
+
+<section id="planner">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="eyebrow">Plan my system</p>
+      <h2>Work out roughly what you need</h2>
+      <p class="lede">Answer four things and the panel on the right sizes an indicative system, then writes the WhatsApp message for you. The real layout is confirmed on the free site survey.</p>
+    </div>
+
+    <div class="planner">
+      <form class="card form" id="pform">
+        <fieldset class="fieldset">
+          <legend class="flabel">01 &middot; What are we protecting?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="prop" value="Home" checked><span>Home</span></label>
+            <label class="opt"><input type="radio" name="prop" value="Business"><span>Business</span></label>
+            <label class="opt"><input type="radio" name="prop" value="Plot or smallholding"><span>Plot / smallholding</span></label>
+            <label class="opt"><input type="radio" name="prop" value="Complex or estate"><span>Complex</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend class="flabel">02 &middot; Ways in and out to cover</legend>
+          <div class="rangerow">
+            <input type="range" id="entries" name="entries" min="1" max="12" value="4" aria-label="Number of entry points">
+            <output class="rangeval osd" id="entriesval">4</output>
+          </div>
+          <p style="font-size:14px;color:var(--ink-2);margin-top:8px">Gates, doors, driveways and side passages &mdash; anywhere someone could get in.</p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend class="flabel">03 &middot; What else do you want?</legend>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="extra" value="Night vision" checked><span>Night vision</span></label>
+            <label class="opt"><input type="checkbox" name="extra" value="Number-plate view at the gate"><span>Number plates at gate</span></label>
+            <label class="opt"><input type="checkbox" name="extra" value="View it on my phone" checked><span>View on my phone</span></label>
+            <label class="opt"><input type="checkbox" name="extra" value="Alarm system"><span>Alarm</span></label>
+            <label class="opt"><input type="checkbox" name="extra" value="Electric fencing"><span>Electric fence</span></label>
+            <label class="opt"><input type="checkbox" name="extra" value="Gate automation"><span>Gate motor</span></label>
+            <label class="opt"><input type="checkbox" name="extra" value="Access control"><span>Access control</span></label>
+            <label class="opt"><input type="checkbox" name="extra" value="No power or cabling at that spot"><span>No power there</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend class="flabel">04 &middot; Where and who</legend>
+          <div class="grid2">
+            <div class="field">
+              <label for="area">Suburb</label>
+              <input id="area" name="area" type="text" value="Kempton Park" placeholder="e.g. Glen Marais">
+            </div>
+            <div class="field">
+              <label for="pname">Your name</label>
+              <input id="pname" name="pname" type="text" value="Sipho" placeholder="Your name">
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <aside class="card result">
+        <div class="rhead"><span>INDICATIVE SPEC</span><span class="osd">MAC-CCTV</span></div>
+        <dl class="spec">
+          <div class="specrow"><dt>Cameras</dt><dd id="r-cams">&mdash;</dd></div>
+          <div class="specrow"><dt>Recorder</dt><dd id="r-nvr">&mdash;</dd></div>
+          <div class="specrow"><dt>Camera type</dt><dd id="r-type">&mdash;</dd></div>
+          <div class="specrow"><dt>Also quoted</dt><dd id="r-extra">&mdash;</dd></div>
+        </dl>
+        <div class="bubble" id="bubble"></div>
+        <div class="sendrow">
+          <a class="btn btn-wa" id="sendwa" href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.87.85-.87 2.07s.9 2.4 1.02 2.56c.12.17 1.76 2.68 4.25 3.76.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+            Send on WhatsApp
+          </a>
+          <a class="btn btn-ghost" id="sendmail" href="#">Send by email</a>
+          <button class="btn btn-ghost" id="copybtn" type="button">Copy message</button>
+        </div>
+        <p class="sendnote" id="sendnote">Indicative only &mdash; camera count and positions are confirmed on the free site survey, and the quote comes in writing afterwards.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="band">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="eyebrow">Questions</p>
+      <h2>What people ask before they book</h2>
+    </div>
+    <div class="faq">
+      <details class="q" open>
+        <summary>Does the quote cost anything?</summary>
+        <p>No. The site survey, the assessment and the written quote are free. You only pay once you have accepted the quote and the work is booked.</p>
+      </details>
+      <details class="q">
+        <summary>Can I watch the cameras from my phone?</summary>
+        <p>Yes. Remote view access is set up on your phone before we leave site, so you can check the property from anywhere.</p>
+      </details>
+      <details class="q">
+        <summary>What if there is no power or cabling where I want a camera?</summary>
+        <p>That is what the Wi-Fi, 4G and solar cameras are for &mdash; plots, outbuildings and sites with nothing running to them.</p>
+      </details>
+      <details class="q">
+        <summary>Which brands do you install?</summary>
+        <p>Dahua, Hikvision and HiLook, across IP, analogue, TVI, CVI and AHD systems. Which one suits you depends on the property and what is already installed.</p>
+      </details>
+      <details class="q">
+        <summary>Do you repair systems you didn't install?</summary>
+        <p>Yes. Gate motors, electric fencing and existing camera systems are all repaired and faults traced, not only replaced.</p>
+      </details>
+      <details class="q">
+        <summary>Which areas do you cover?</summary>
+        <p>Kempton Park, Glen Marais and the surrounding East Rand and Johannesburg suburbs. Send the address on WhatsApp and we will confirm.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="eyebrow">Contact</p>
+      <h2>Book your free site survey</h2>
+      <p class="lede">Send the address and what you want covered. Kimberly will come back to you with a time.</p>
+    </div>
+    <ul class="contactlist">
+      <li>
+        <a href="https://wa.me/27745415430?text=Hi%20MAC%20CCTV%2C%20I%27d%20like%20a%20free%20site%20survey">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.87.85-.87 2.07s.9 2.4 1.02 2.56c.12.17 1.76 2.68 4.25 3.76.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg></span>
+          <span><span class="lbl">WhatsApp &mdash; fastest</span><br><span class="val osd">074 541 5430</span></span>
+        </a>
+      </li>
+      <li>
+        <a href="tel:+27745415430">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1l-2.3 2.2Z"/></svg></span>
+          <span><span class="lbl">Call</span><br><span class="val osd">074 541 5430</span></span>
+        </a>
+      </li>
+      <li>
+        <a href="mailto:installations.macctvsec@gmail.com?subject=Free%20site%20survey%20request">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1Zm9 8.1 7.4-5.1H4.6L12 13.1ZM4 9.6V17h16V9.6l-7.4 5.1c-.4.3-.8.3-1.2 0L4 9.6Z"/></svg></span>
+          <span><span class="lbl">Email</span><br><span class="val">installations.macctvsec@gmail.com</span></span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=18%20Sybas%20Avenue%2C%20Glen%20Marais%2C%20Kempton%20Park" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span>
+          <span><span class="lbl">Where we are</span><br><span class="val">18 Sybas Avenue, Glen Marais, Kempton Park</span></span>
+        </a>
+      </li>
+      <li>
+        <a href="#planner">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm1-13h-2v6l5 3 1-1.7-4-2.3V7Z"/></svg></span>
+          <span><span class="lbl">Office hours</span><br><span class="val">Mon&ndash;Fri, 08:00&ndash;19:00</span></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<div class="final">
+  <div class="wrap" style="padding-top:66px;padding-bottom:66px">
+    <h2>Find the gap before someone else does</h2>
+    <p>Send the address on WhatsApp. The survey, the assessment and the quote cost you nothing.</p>
+    <div class="cta">
+      <a class="btn btn-wa" href="https://wa.me/27745415430?text=Hi%20MAC%20CCTV%2C%20I%27d%20like%20a%20free%20site%20survey">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.87.85-.87 2.07s.9 2.4 1.02 2.56c.12.17 1.76 2.68 4.25 3.76.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+        WhatsApp 074 541 5430
+      </a>
+      <a class="btn btn-ghost" href="tel:+27745415430">Call now</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><strong>MAC CCTV Security Solutions</strong> &middot; 18 Sybas Avenue, Glen Marais, Kempton Park &middot; <span class="osd">074 541 5430</span> &middot; <a href="mailto:installations.macctvsec@gmail.com">installations.macctvsec@gmail.com</a></div>
+    <div>CCTV &middot; Alarms &middot; Access control &middot; Gate automation &middot; Electric fencing &middot; Wi-Fi, 4G and solar cameras</div>
+    <div>Demo preview prepared by I.S.O. Integration Systems. Details taken from the owner's existing listing and page; photos, reviews, trading hours and service area to be confirmed before go-live.</div>
+  </div>
+</footer>
+
+<a class="float" href="https://wa.me/27745415430?text=Hi%20MAC%20CCTV%2C%20I%27d%20like%20a%20free%20site%20survey" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.87.85-.87 2.07s.9 2.4 1.02 2.56c.12.17 1.76 2.68 4.25 3.76.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+</a>
+
+<nav class="bar">
+  <a class="btn btn-ghost" href="tel:+27745415430">Call</a>
+  <a class="btn btn-wa" href="https://wa.me/27745415430?text=Hi%20MAC%20CCTV%2C%20I%27d%20like%20a%20free%20site%20survey">WhatsApp</a>
+</nav>
+
+<script>
+(function(){
+  var WA = "27745415430";
+  var MAIL = "installations.macctvsec@gmail.com";
+
+  /* ---- menu ---- */
+  var burger = document.getElementById("burger"), nav = document.getElementById("nav");
+  burger.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  nav.addEventListener("click", function(e){
+    if(e.target.tagName === "A"){ nav.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }
+  });
+
+  /* ---- active nav ---- */
+  var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(!en.isIntersecting) return;
+        links.forEach(function(a,i){ a.classList.toggle("active", secs[i] === en.target); });
+      });
+    }, {rootMargin:"-45% 0px -50% 0px"});
+    secs.forEach(function(s){ if(s) io.observe(s); });
+  }
+
+  /* ---- camera OSD clock ---- */
+  var clock = document.getElementById("clock");
+  var stamps = document.querySelectorAll("[data-ts]");
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function tick(){
+    var d = new Date();
+    var t = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+    var full = d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + "  " + t;
+    clock.textContent = full;
+    for(var i=0;i<stamps.length;i++){ stamps[i].textContent = t; }
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---- planner ---- */
+  var form = document.getElementById("pform");
+  var el = form.elements;
+  var entries = document.getElementById("entries");
+  var entriesVal = document.getElementById("entriesval");
+  var rCams = document.getElementById("r-cams"), rNvr = document.getElementById("r-nvr");
+  var rType = document.getElementById("r-type"), rExtra = document.getElementById("r-extra");
+  var bubble = document.getElementById("bubble");
+  var waBtn = document.getElementById("sendwa"), mailBtn = document.getElementById("sendmail");
+  var copyBtn = document.getElementById("copybtn"), note = document.getElementById("sendnote");
+  var noteText = note.textContent;
+
+  function decode(s){ var t = document.createElement("textarea"); t.innerHTML = s; return t.value; }
+
+  function spec(){
+    var prop = form.querySelector('input[name="prop"]:checked').value;
+    var n = parseInt(entries.value, 10);
+    var extras = Array.prototype.slice.call(form.querySelectorAll('input[name="extra"]:checked'))
+                   .map(function(i){ return decode(i.value); });
+
+    /* perimeter cameras on top of the entry points */
+    var perimeter = (prop === "Home") ? 1 : 2;
+    var cams = n + perimeter;
+
+    var nvr = cams <= 4 ? 4 : cams <= 8 ? 8 : cams <= 16 ? 16 : 32;
+
+    var type = "Wired, day and night";
+    if(extras.indexOf("No power or cabling at that spot") > -1) type = "Wired, plus Wi-Fi / 4G / solar";
+    else if(prop === "Plot or smallholding") type = "Wired, plus solar where there is no power";
+
+    return {
+      prop: prop, n: n, cams: cams, nvr: nvr, type: type, extras: extras,
+      area: el["area"].value.trim(), name: el["pname"].value.trim()
+    };
+  }
+
+  function message(s){
+    var lines = [];
+    lines.push("Hi MAC CCTV, I'd like a free site survey.");
+    lines.push("");
+    lines.push("Property: " + s.prop);
+    lines.push("Ways in to cover: " + s.n);
+    lines.push("Indicative: " + s.cams + " cameras on a " + s.nvr + "-channel recorder");
+    lines.push("Cameras: " + s.type);
+    if(s.extras.length) lines.push("Also want: " + s.extras.join(", "));
+    if(s.area) lines.push("Suburb: " + s.area);
+    if(s.name) lines.push("Name: " + s.name);
+    return lines.join("\n");
+  }
+
+  function render(){
+    var s = spec();
+    entriesVal.textContent = s.n;
+    rCams.textContent = s.cams + " cameras";
+    rNvr.textContent = s.nvr + "-channel";
+    rType.textContent = s.type;
+    rExtra.textContent = s.extras.length ? s.extras.join(" · ") : "Cameras only";
+
+    var msg = message(s);
+    bubble.textContent = msg;
+    waBtn.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+    mailBtn.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Free site survey - " + s.prop)
+                 + "&body=" + encodeURIComponent(msg);
+  }
+
+  form.addEventListener("input", render);
+  form.addEventListener("change", render);
+  form.addEventListener("submit", function(e){ e.preventDefault(); waBtn.click(); });
+  render();
+
+  /* ---- service links jump in with a line of their own ---- */
+  document.querySelectorAll(".svc .ask").forEach(function(a){
+    a.addEventListener("click", function(){
+      var alias = {
+        "CCTV cameras": "Night vision",
+        "Wi-Fi / 4G / solar cameras": "No power or cabling at that spot"
+      };
+      var want = decode(a.dataset.pick || "");
+      want = alias[want] || want;
+      form.querySelectorAll('input[name="extra"]').forEach(function(c){
+        if(decode(c.value) === want){ c.checked = true; }
+      });
+      render();
+    });
+  });
+
+  /* ---- copy ---- */
+  copyBtn.addEventListener("click", function(){
+    var msg = message(spec());
+    var done = function(){
+      note.textContent = "Message copied. Paste it wherever you like.";
+      setTimeout(function(){ note.textContent = noteText; }, 3000);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(done, function(){
+        note.textContent = "Couldn't copy here. Select the message above and copy it manually.";
+      });
+    } else {
+      note.textContent = "Couldn't copy here. Select the message above and copy it manually.";
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
