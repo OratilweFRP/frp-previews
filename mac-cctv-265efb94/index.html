@@ -10,7 +10,17 @@
 body{margin:0;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 img{max-width:100%}
 [hidden]{display:none!important}
+/* photos not yet supplied: collapse the broken image, keep the panel */
+img[data-missing]{display:none!important}
+.cam.wide:has(img[data-missing]){aspect-ratio:16/10}
+.cam.wide{min-height:200px}  /* fallback where :has() is unsupported */
 </style>
+<script>
+addEventListener("error",function(e){
+  var t=e.target;
+  if(t&&t.tagName==="IMG"&&!t.hasAttribute("data-missing")){t.setAttribute("data-missing","");}
+},true);
+</script>
 <title>MAC CCTV Redesign</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
