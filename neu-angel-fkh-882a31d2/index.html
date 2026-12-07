@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-world="genesis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEU ANGEL FKH — Flaural Kore Homme</title>
+<meta name="description" content="NEU ANGEL FLAURAL KORE HOMME. A fashion house, a creative space, an odyssey in seven worlds.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="img/logo-r.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- ================= PORTAL / LOADER ================= -->
+<div id="loader">
+  <div class="ld-bg" aria-hidden="true">
+    <i style="background-image:url(img/blur-green.jpg)"></i><i style="background-image:url(img/blur-moon.jpg)"></i><i style="background-image:url(img/blur-hug.jpg)"></i>
+    <i style="background-image:url(img/blur-church.jpg)"></i><i style="background-image:url(img/blur-redsquare.jpg)"></i><i style="background-image:url(img/blur-crew.jpg)"></i>
+    <b class="ld-leak"></b>
+  </div>
+  <span class="ld-corner tl">NEU ANGEL<br>FLAURAL KORE HOMME</span>
+  <span class="ld-corner tr">ISSUE 0.1<br>MMXXVI</span>
+  <span class="ld-corner bl">CODE: 1801801801810181018101810</span>
+  <span class="ld-corner br">PURPOSE: TO DREAM<br>WITH BRUTAL INTENT</span>
+  <div class="ld-wrap">
+    <img class="ld-logo" src="img/logo-w.png" alt="NEU ANGEL FKH logo">
+    <div class="ld-pct" id="ld-pct">000</div>
+    <img class="ld-sig" src="img/sig-w.png" alt="Neu Angel">
+    <div class="ld-ded">FOR COLE · FOR GRANDMA · FOR ALL MY ANGELS</div>
+    <div class="ld-line">OPENING THE GATES · 11 WORLDS · 1 HOUSE</div>
+    <div class="ld-enter">
+      <button class="btn solid" data-enter="sound">Enter with sound</button>
+      <button class="btn glass" data-enter="silent" style="color:#fff">Enter in silence</button>
+    </div>
+  </div>
+</div>
+
+<audio id="introAudio" preload="auto" loop data-src=""></audio>
+<div class="grain"></div><div class="scan"></div>
+<canvas id="trail"></canvas><div id="cur"><img src="img/logo-w.png" alt=""></div>
+<div id="floaters" aria-hidden="true"></div>
+<div id="flash"></div>
+
+<!-- ================= NAV (liquid glass) ================= -->
+<nav class="nav glass" id="nav" aria-label="Worlds">
+  <a class="nav-logo" href="#genesis" data-go="0" aria-label="Home"><img src="img/logo-w.png" alt=""></a>
+  <button class="nl" data-go="0"><b>01</b><span>GENESIS</span></button>
+  <button class="nl" data-go="1"><b>02</b><span>RIOTER</span></button>
+  <button class="nl" data-go="2"><b>03</b><span>SUPPLY</span></button>
+  <button class="nl" data-go="3"><b>04</b><span>FALLEN</span></button>
+  <button class="nl" data-go="4"><b>05</b><span>HUSS</span></button>
+  <button class="nl" data-go="5"><b>06</b><span>HOMME</span></button>
+  <button class="nl" data-go="6"><b>07</b><span>KIN</span></button>
+  <button class="nl" data-go="7"><b>08</b><span>RADIO</span></button>
+  <button class="nl" data-go="8"><b>09</b><span>SIGNAL</span></button>
+  <button class="nl" data-go="9"><b>10</b><span>COLE</span></button>
+  <button class="nl" data-go="10"><b>11</b><span>MAISON</span></button>
+  <i class="nav-sep"></i>
+  <button class="nav-snd" id="snd" aria-label="Toggle sound">SND·OFF</button>
+  <button class="nav-bag" id="bagBtn">BAG<i id="bagCount">0</i></button>
+</nav>
+
+<aside class="hud" aria-hidden="true">
+  <div class="hud-no" id="hudNo">01</div>
+  <div class="hud-name" id="hudName">GENESIS — WORLD ONE OF ELEVEN</div>
+  <div class="hud-coord" id="hudCoord">26°11′S · 28°02′E · ALT 1753M</div>
+</aside>
+<div class="halo-count glass" id="haloCount" title="Find the hidden halos">✦ HALOS <b id="haloN">0</b>/<span id="haloT">10</span></div>
+<div id="progress"><i></i></div>
+<div id="toast"><small id="toastS">ENTERING WORLD 01</small><strong id="toastT">GENESIS</strong></div>
+<div id="warp"><span id="warpT"></span></div>
+
+<!-- ================= THE GUIDE (Neu Angel himself) ================= -->
+<div id="guide" role="button" tabindex="0" aria-label="Neu Angel, your guide. Click to travel to the next world.">
+  <div class="g-bubble glass"><b>NEU ANGEL · YOUR GUIDE</b><p id="g-say"></p><small>CLICK ME → NEXT WORLD</small></div>
+  <div class="g-body">
+    <div class="g-flip">
+      <div class="g-wings" aria-hidden="true"><svg class="gw gw-l" viewBox="-400 -200 400 400"><g id="gwL"></g></svg><svg class="gw gw-r" viewBox="0 -200 400 400"><g id="gwR"></g></svg></div>
+      <div class="g-halo"></div>
+      <div class="g-legs"><img class="g-legL" src="img/g-legL.png" alt=""><img class="g-legR" src="img/g-legR.png" alt=""></div>
+      <img class="g-top" src="img/g-top.png" alt="Neu Angel walking with a red FKH weekender bag">
+      <span class="g-tag g-tag1">FKH<small>NEU ANGEL</small></span>
+      <span class="g-tag g-tag3">FKH</span>
+      <span class="g-tag g-tag2">NAFKH</span>
+      <span class="g-tag g-tag4">FKH</span>
+    </div>
+    <div class="g-shadow"></div>
+  </div>
+</div>
+
+<!-- ================= BAG DRAWER ================= -->
+<aside id="bag" class="glass" aria-label="Shopping bag">
+  <h3>THE BAG <button id="bagClose">CLOSE ✕</button></h3>
+  <div class="bag-list" id="bagList" data-lenis-prevent></div>
+  <div class="bag-total"><span>TOTAL</span><span id="bagTotal">R 0</span></div>
+  <button class="btn solid" id="checkout">Request this order</button>
+  <p class="bag-note">Drop 0.1 is pre-order only. Requests go straight to the house, and we'll come back to you with sizing and delivery.</p>
+</aside>
+<div id="lightbox"><img alt=""><p></p></div>
+<div id="secret">
+  <img src="img/snow.jpg" alt="">
+  <div class="glass">
+    <h2>WORLD ∞<br>THE SIGNAL</h2>
+    <p>You found every halo. Few walk the whole odyssey.<br>This frequency is only for the ones who look closely. Welcome to the inner choir.</p>
+    <button class="btn solid" id="secretClose">Return to the odyssey</button>
+  </div>
+</div>
+
+<main>
+<!-- ================= 01 GENESIS ================= -->
+<section class="world w-genesis" id="genesis" data-bottom="#050505" data-name="GENESIS" data-full="WORLD ONE OF ELEVEN" data-bg="#050505" data-fg="#fff"
+  data-line="I'm Neu Angel. Walk with me: eleven worlds, one house. Everything I'm wearing is FKH. Scroll, and I'll lead.">
+  <canvas id="gl"></canvas>
+  <img class="css-logo" src="img/logo-w.png" alt="">
+  <div class="gen-ui">
+    <h1 class="sr">NEU ANGEL FLAURAL KORE HOMME</h1>
+    <div class="gen-t1" data-split>NEU</div>
+    <div class="gen-t2" data-split>ANGEL</div>
+    <p class="gen-note"><em>an ephemeral house for the ones who fell upward.</em>Fashion house · creative space · odyssey<br>Issue 0.1 · MMXXVI</p>
+    <p class="gen-sub">FLAURAL KORE HOMME</p>
+  </div>
+  <div class="scrollcue">DESCEND<i></i></div>
+  <button class="halo" style="left:12%;top:58%" aria-label="Hidden halo"></button>
+</section>
+
+<!-- ================= 02 RIOTER ================= -->
+<section class="world w-riot" id="riot" data-bottom="#b9c4d6" data-name="RIOTER" data-full="WORLD TWO · ISSUE 0.1" data-bg="#2b2858" data-fg="#ff2020"
+  data-line="Issue 0.1. Click the magazine to open it. Tilt my pass card, then flip it.">
+  <div class="riot-bgtype">RIOTER</div>
+  <div class="riot-smoke" style="width:40vw;height:30vw;left:-10vw;top:50%"></div>
+  <div class="riot-smoke" style="width:50vw;height:30vw;right:-15vw;top:75%;animation-delay:-6s"></div>
+  <div class="riot-text reveal">
+    A <strong>riot</strong> separated by the trail of smoke. A battle of two sides settling on concrete.
+    Each one unease by the view of their own. Reason to riot? In call for a better state.
+  </div>
+
+  <div class="riot-stage">
+    <div class="mag-wrap reveal">
+      <div class="mag" id="mag" data-tilt-soft>
+        <div class="mag-inner">
+          <img src="img/mag13.jpg" alt="Magazine spread: a line of riders at dusk">
+          <div class="mi-txt">The riot and battle now at a distance. Engraved in blood and casualty. The sweet relief of victory is never won and was never intended.</div>
+        </div>
+        <div class="mag-cover">
+          <div class="mag-face front">
+            <img class="mc-img" src="img/riot.jpg" alt="RIOT: Dreams of Solace, issue 01 cover">
+            <img class="mc-rgb r" src="img/riot.jpg" alt="">
+            <img class="mc-rgb c" src="img/riot.jpg" alt="">
+            <div class="mc-scan"></div>
+            <span class="mc-words">NEU ANGEL FKH PRESENTS</span>
+            <span class="mc-sticker">FKH 0.1</span>
+            <svg class="mc-stamp" viewBox="0 0 120 120"><defs><path id="cp" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="#fff" stroke-width="1.5"/><text><textPath href="#cp">ONE EIGHTY · COMMIT OR DIE · NAFKH ·</textPath></text><text x="60" y="68" text-anchor="middle" style="font:700 20px Anton;letter-spacing:1px">FKH</text></svg>
+            <div class="mc-bar"><i></i>FKH-0236-1712</div>
+            <div class="mc-glare"></div>
+          </div>
+          <div class="mag-face back">
+            <div class="mag-inside">
+              <h4>RIOTER</h4>
+              <p>Purpose: to riot<br>with potent animosity<br>and brutal intent.</p>
+              <p class="wide">THE WORLD</p>
+              <p>This act of action leaves the world dark and decayed. However, just like fire, it ignites change.</p>
+              <span>0.1 · NEU ANGEL FKH</span>
+            </div>
+          </div>
+        </div>
+        <div class="mag-spine"></div>
+      </div>
+      <p class="mag-hint">CLICK THE ISSUE TO OPEN · MOVE TO TILT</p>
+    </div>
+
+    <div class="reveal">
+      <p class="kicker" style="color:var(--red)">02 / Rioter pass</p>
+      <div class="passwrap">
+        <div class="pass" id="pass" data-tilt>
+          <div class="pass-in">
+            <div class="pass-f">
+              <div class="pass-row">
+                <div class="pass-photo"><img src="img/riot.jpg" alt=""><span>RIOTER</span></div>
+                <div class="pass-dat">
+                  <h5>NAFKH PASS CARD <img src="img/logo-b.png" alt=""></h5>
+                  <div class="pass-code">CODE: 1801801801810181018101810</div>
+                  NAME: <span class="r">NEU ANGEL</span><br>
+                  HOUSE: FLAURAL KORE HOMME<br>
+                  PURPOSE: <span class="r">TO RIOT WITH POTENT ANIMOSITY AND BRUTAL INTENT</span><br>
+                  TITLE: RIOTER<br>ISSUE: 0.1
+                  <span class="pass-sig">Neu Angel</span>
+                </div>
+              </div>
+              <div class="pass-holo"></div>
+            </div>
+            <div class="pass-f b">
+              <div class="bar"></div>
+              <p>PROPERTY OF NEU ANGEL FKH<br>IF FOUND, RETURN TO THE HOUSE<br>WE NEVER SMILE FOR A PHOTO ID</p>
+              <img src="img/logo-w.png" alt="">
+              <div class="pass-holo"></div>
+            </div>
+          </div>
+        </div>
+        <p class="pass-hint">CLICK TO FLIP ↻</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="riot-strip">
+    <div class="strip-track" id="strip"></div>
+  </div>
+  <div class="riot-quote reveal">We never smile<span>for a photo ID</span></div>
+  <button class="halo" style="right:8%;top:30%" aria-label="Hidden halo"></button>
+</section>
+
+<!-- ================= 03 SUPPLY / SOLAR ================= -->
+<section class="world w-solar" id="supply" data-bottom="#FEF625" data-name="SUPPLY" data-full="WORLD THREE · MY GRANDMA CAN FLY" data-bg="#FEF625" data-fg="#0a0a0a"
+  data-line="Everything you see me in is FKH. Spin the tee, then put something in your bag.">
+  <div class="sol-hero">
+    <div class="sol-big reveal"><span>MY</span><span class="o">GRANDMA</span></div>
+    <div class="sol-img">
+      <img src="img/grandma.jpg" alt="Neu Angel in an FKH tee reading MY GRANDMA CAN FLY">
+      <span class="sol-tag glass l" style="left:-30%;top:40%">FKH HEAVY TEE</span>
+      <span class="sol-tag glass rt" style="right:-28%;top:62%;animation-delay:-1s">LEATHER GLOVES</span>
+      <span class="sol-tag glass l" style="left:-26%;top:76%;animation-delay:-2s">FKH MINI TOTE</span>
+    </div>
+    <div class="sol-big r reveal"><span class="o">CAN</span><span>FLY</span></div>
+  </div>
+  <div class="sol-marq"><div id="marq1"></div></div>
+  <div class="sol-marq b"><div id="marq2"></div></div>
+
+  <div class="shop-head">
+    <h2 class="reveal">FKH<br>SUPPLY</h2>
+    <p class="reveal">Drop 0.1. Garments, denim and accessories from the house of Neu Angel. Cut heavy, worn hard, blessed anyway. Every piece carries the FKH mark. This world is for my grandma, who can fly.</p>
+  </div>
+
+  <div class="viewer">
+    <div class="tee-stage" id="teeStage">
+      <div class="tee-ring"></div>
+      <div class="tee3d" id="tee3d">
+        <img class="tf" src="img/tee-front.jpg" alt="Maison du Seigneur tee, front">
+        <img class="tb" src="img/tee-back.jpg" alt="Maison du Seigneur tee, back">
+      </div>
+      <div class="tee-floor"></div>
+    </div>
+    <div class="viewer-info reveal">
+      <p class="kicker">360° · DRAG TO SPIN</p>
+      <h3>Maison du<br>Seigneur tee</h3>
+      <div class="price">R 750</div>
+      <p>Boxy heavyweight black tee. The cathedral sits on the front, and the question mark on the back is the one nobody answers. ONE EIGHTY seal at the hem.</p>
+      <div class="sizes" id="sizes"><button>S</button><button class="on">M</button><button>L</button><button>XL</button></div>
+      <button class="btn ink" data-add="maison">Add to bag ✦</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <button class="halo dark" style="left:46%;top:9%" aria-label="Hidden halo"></button>
+</section>
+
+<!-- ================= 04 FALLEN ================= -->
+<section class="world w-fallen" id="fallen" data-bottom="#1c0000" data-name="FALLEN" data-full="WORLD FOUR · THE FALLEN ANGEL ISSUE" data-bg="#c40000" data-fg="#fff"
+  data-line="This is where the angels fall. Flip the pages: click the right side to go forward, the left side to go back.">
+  <svg class="wings" viewBox="-760 -420 1520 840" aria-hidden="true"><g class="wl" id="wingL"></g><g class="wr" id="wingR"></g></svg>
+  <div class="feathers" id="feathers"></div>
+  <p class="kicker" style="position:relative;z-index:3">AURA · THE FALLEN ANGEL ISSUE</p>
+  <h2 class="fal-title">Terrified</h2>
+  <div class="fal-sub reveal"><span>EXCLUSIVE<br>INTERVIEW</span><em>Inside<br>the darkness</em></div>
+  <div class="book-stage">
+    <div class="book closed" id="book"></div>
+    <div class="book-ctrl">
+      <button class="btn glass" id="bPrev">← BACK</button>
+      <span id="bPage">COVER</span>
+      <button class="btn glass" id="bNext">TURN →</button>
+    </div>
+  </div>
+  <button class="halo" style="left:6%;top:72%" aria-label="Hidden halo"></button>
+</section>
+
+<!-- ================= 05 HUSS ================= -->
+<section class="world w-huss" id="huss" data-bottom="#FF2E9A" data-name="HUSS HUSS" data-full="WORLD FIVE · CHAINGANG FREQUENCY" data-bg="#FF2E9A" data-fg="#0a0a0a"
+  data-line="Open the phone and type me something. Then drag the windows around. It's my desktop now.">
+  <div class="huss-ticker"><div id="ticker"></div></div>
+  <div class="huss-grid">
+    <div>
+      <p class="kicker">05 · CHAINGANG · PRXME · MASi</p>
+      <h2 class="huss-h">HUSS<span>HUSS</span></h2>
+      <p class="huss-copy">Five young men who create art. Pick up the phone. Every message you send floats up to the house. Press the centre key to send.</p>
+      <button class="huss-play" data-play="huss"><span class="sm-ico">▶</span> PLAY <em>HUSS HUSS</em> BY CHAINGANG</button>
+    </div>
+    <div class="phone-stage" id="phoneStage">
+      <div class="phone closed" id="phone">
+        <div class="ph-base">
+          <div class="keys" id="keys"></div>
+        </div>
+        <div class="ph-lid" id="lid">
+          <div class="lid-in">
+            <div class="lid-speaker"></div>
+            <div class="screen">
+              <div class="scr-bar"><span>▮▮▮▯ FKH</span><span id="clock">00:00</span></div>
+              <div class="scr-main">Huss<br>Huss</div>
+              <div class="scr-type" id="scrType"></div>
+              <div class="scr-soft"><span>CLR</span><span>SEND ✦</span><span>CLOSE</span></div>
+            </div>
+          </div>
+          <div class="lid-out">
+            <span class="hint">TAP TO FLIP OPEN</span>
+            <div class="mini" id="mini">1 NEW<br>MSG ✉</div>
+            <img class="logo" src="img/logo-w.png" alt="">
+          </div>
+        </div>
+      </div>
+      <p class="phone-hint">TAP TO OPEN · DRAG TO ROTATE</p>
+    </div>
+  </div>
+  <div class="huss-windows" id="wins">
+    <div class="win" style="left:2%;top:4%"><div class="win-bar">chaingang_huss_x2.jpg <button aria-label="Minimise">_</button></div><img src="img/chaingang.jpg" alt="ChainGang collage: Huss x2"></div>
+    <div class="win" style="left:34%;top:16%"><div class="win-bar">xray_00208.exe <button aria-label="Minimise">_</button></div><img src="img/xray.jpg" alt="ChainGang x-ray poster"></div>
+    <div class="win" style="right:2%;top:2%"><div class="win-bar">huss_huss.mp3 <button aria-label="Minimise">_</button></div><img src="img/phone.jpg" alt="Flip phone reading Huss Huss"></div>
+    <div class="win" style="right:12%;top:50%;width:min(70vw,300px)"><div class="win-bar">wordmark.bmp <button aria-label="Minimise">_</button></div><img src="img/cgword.jpg" alt="ChainGang wordmark"></div>
+    <div class="hw-label">DRAG<br>ME</div>
+  </div>
+  <button class="halo dark" style="right:42%;bottom:6%" aria-label="Hidden halo"></button>
+</section>
+
+<!-- ================= 06 HOMMEMADE ================= -->
+<section class="world w-homme" id="hommemade" data-bottom="#c23d0b" data-name="HOMMEMADE" data-full="WORLD SIX · MADE BY HAND, OVER THE YEARS" data-bg="#D9480F" data-fg="#fff"
+  data-line="Everything in here, I made: the artworks, the covers, the clothes. Hover a case to turn it, click it to pull the disc out.">
+  <div class="hm-bar"><span class="hm-start">◧ start</span><span>Shadows 98 · where stories live</span><span id="hmClock">00:00</span></div>
+  <div class="hm-head">
+    <h2 class="hm-title reveal">HOMMEMADE<span>"</span></h2>
+    <p class="reveal">Artworks, covers, photographs and garments from over the years. Every case on this shelf is a chapter of the house before it had a name.</p>
+  </div>
+  <div class="shelf" id="shelf"></div>
+  <p class="shelf-hint">HOVER TO TURN · CLICK TO PLAY</p>
+  <div class="hm-row">
+    <figure class="hm-wmp reveal"><img src="img/wmp.jpg" alt="Neu Angel standing in front of fire, framed in an old media player"><div class="hm-fire"></div><figcaption>NOW PLAYING · NEU ANGEL · HOMMEMADE</figcaption></figure>
+    <div class="hm-garment reveal">
+      <div class="hm-gimg"><img src="img/church.jpg" alt="Neu Angel in a black fur stole and cross chain, standing in a church aisle"></div>
+      <p class="kicker">GARMENT · THE STOLE</p>
+      <h3>Made in the house, worn to church.</h3>
+      <p>Black on black, fur to the floor, a cross at the heart. The clothes started here, long before there was a shop to put them in.</p>
+    </div>
+  </div>
+  <button class="halo" style="right:6%;top:18%" aria-label="Hidden halo"></button>
+</section>
+
+<!-- ================= 07 KORE KIN ================= -->
+<section class="world w-kin" id="kin" data-bottom="#0b0a0c" data-name="KORE KIN" data-full="WORLD SEVEN · THE PETALS OF THE FLOWER" data-bg="#0b0a0c" data-fg="#fff"
+  data-line="Flaural Kore means the core of the flower. These are my petals, my people. Hover them, click to hold one close, then check the contact sheet.">
+  <div class="kin-tape t1">KORE KIN</div><div class="kin-tape t2">FOR MY FRIENDS</div>
+  <header class="kin-mast">
+    <span>NEU ANGEL FKH</span><span>KORE KIN</span><span>ISSUE 0.1</span><span>P. 07</span>
+  </header>
+  <h2 class="kin-title reveal">Kore <em>Kin</em></h2>
+  <p class="kin-lede reveal">Flaural Kore means the core of the flower. This is the flower. Every petal is a person who held the stem while it grew. Nothing you have seen on this site exists without them.</p>
+  <div class="bloom-wrap"><div class="bloom" id="bloom"><div class="bloom-core"><img src="img/logo-w.png" alt=""><span>KIN</span></div></div></div>
+  <p class="bloom-hint">HOVER A PETAL · CLICK TO HOLD IT CLOSE</p>
+
+  <div class="contact reveal">
+    <div class="contact-head"><span>CONTACT SHEET · KORE KIN</span><span>ROLL 07 · 400 ISO</span></div>
+    <div class="contact-grid" id="contact"></div>
+  </div>
+
+  <div class="kin-read reveal">
+    <span class="kr-file">KORE_KIN.pdf</span>
+    <div class="kr-cols">
+      <p>Every night out, every hug in the street, every shoot against a yellow wall, every couch somebody fell asleep on. The worlds you walked through were built out of these hours. The riot, the wings, the phone that only says one thing: all of it was said first in a room full of friends.</p>
+      <div class="kr-box">I keep every moment we had, and carry it into every world I build.</div>
+      <p>So this is the thank-you, for the people who modelled, styled, laughed, drove, waited, and believed. And for my grandma, who can fly. You are the core. I am only the flower.</p>
+    </div>
+  </div>
+  <div id="polaroid" class="pol-wrap"><div class="pol"><img alt=""><p class="pol-note"></p><button class="pol-x" aria-label="Close">✕</button></div></div>
+  <button class="halo" style="left:7%;top:38%" aria-label="Hidden halo"></button>
+</section>
+
+<!-- ================= 08 NAFKH RADIO ================= -->
+<section class="world w-radio" id="radio" data-bottom="#f4f4f1" data-name="NAFKH RADIO" data-full="WORLD EIGHT · ON AIR" data-bg="#f4f4f1" data-fg="#111"
+  data-line="NAFKH radio, on air. Turn the sound on in the top bar, then tune a station. Click the guitar to hear the question.">
+  <div class="rad-dots" aria-hidden="true"></div>
+  <img class="rad-logo reveal" src="img/nafkh-radio-t.png" alt="nafkh radio">
+  <p class="rad-sub">BROADCASTING FROM THE HOUSE OF NEU ANGEL · 24 HOURS · NO ADS · ONLY SIGNAL</p>
+  <div class="radio-unit reveal">
+    <div class="spk"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="rad-mid">
+      <canvas id="led" width="480" height="96" aria-label="Station display"></canvas>
+      <div class="rad-freq"><span id="freq">180.0</span> FM</div>
+      <div class="stations" id="stations"></div>
+      <p class="rad-note" id="radNote">TURN ON SND IN THE TOP BAR TO LISTEN</p>
+      <div class="track-btns"><button class="smooth-btn" id="smoothBtn"><span class="sm-ico">▶</span> PLAY <em>SO SMOOTH</em> BY CHAINGANG</button>
+      <button class="smooth-btn huss" data-play="huss"><span class="sm-ico">▶</span> PLAY <em>HUSS HUSS</em> BY CHAINGANG</button></div>
+      <audio id="smoothAudio" preload="auto"></audio>
+      <i class="trk" hidden data-key="smooth" data-title="SO SMOOTH" data-f="05.5" data-c="#FF2E9A" data-g="__SOSMOOTH" data-src="audio/sosmooth.mp3" data-js="audio/sosmooth-data.js"></i>
+      <i class="trk" hidden data-key="huss" data-title="HUSS HUSS" data-f="55.5" data-c="#C6FF00" data-g="__HUSS" data-src="audio/huss.mp3" data-js="audio/huss-data.js"></i>
+      <button class="vault-btn" id="vaultBtn">▶ PLAY CHAINGANG VAULT</button>
+    </div>
+    <div class="spk"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="vault" id="vault" aria-hidden="true">
+    <div class="vault-in">
+      <div class="vault-head"><span>CHAINGANG VAULT</span><span>FIVE YOUNG MEN WHO CREATE ART</span></div>
+      <div class="vault-grid">
+        <img src="img/chaingang.jpg" alt="ChainGang collage"><img src="img/xray.jpg" alt="ChainGang x-ray poster"><img src="img/phone.jpg" alt="Huss Huss flip phone"><img src="img/cgword.jpg" alt="ChainGang wordmark">
+      </div>
+      <ol class="vault-list" id="vaultList"></ol>
+      <p class="vault-note">01 IS THE REAL TRACK · THE REST ARE PREVIEW SIGNALS UNTIL THEIR SONGS ARRIVE</p>
+    </div>
+    <div class="vault-door l"><i></i></div><div class="vault-door r"><i></i></div>
+  </div>
+  <div class="rad-cards">
+    <figure class="believe reveal" id="believe" tabindex="0" role="button" aria-label="Reveal the question">
+      <img class="b1" src="img/guitar.jpg" alt="Neu Angel with a red guitar against a brick wall">
+      <img class="b2" src="img/believe.jpg" alt="The same photo, covered in the words do you believe in God?">
+      <figcaption>ON AIR · CLICK FOR THE QUESTION</figcaption>
+    </figure>
+    <figure class="skyflip reveal" id="skyflip" tabindex="0" role="button" aria-label="Turn the sky the right way up">
+      <img src="img/sky.jpg" alt="Neu Angel upside down against a blue sky with clouds">
+      <figcaption>THE SKY IS THE FLOOR · CLICK TO TURN IT</figcaption>
+    </figure>
+  </div>
+  <button class="halo dark" style="right:9%;top:30%" aria-label="Hidden halo"></button>
+</section>
+
+<!-- ================= 09 ARCHIVE ================= -->
+<section class="world w-archive" id="archive" data-bottom="#03060c" data-name="THE SIGNAL" data-full="WORLD NINE · THE ARCHIVE, AND THE COLD" data-bg="#ecebe6" data-fg="#0a0a0a"
+  data-line="The whole odyssey lives here. Spin the ring, then keep going down. The signal is cold, but it is still playing.">
+  <div class="arc-head">
+    <h2 class="reveal">ARCH<span>IVE</span></h2>
+    <p class="reveal">Black and white only. Colour comes back when you get close. Every campaign, cover and night shoot from the house so far.</p>
+  </div>
+  <div class="ring-stage" id="ringStage"><div class="ring" id="ring"></div><div class="ring-floor"></div></div>
+  <p class="arc-hint">← DRAG · SPIN · TAP →</p>
+  <div class="arc-wide reveal"><img src="img/signal.jpg" alt="Neu Angel between two speaker stacks in a snow forest, liquid chrome pouring around him" data-par="0.15"><span>THE SIGNAL<br>IS COLD</span></div>
+  <div class="sig-dive">KEEP SCROLLING · THE ARCHIVE GETS COLDER</div>
+
+  <!-- THE SIGNAL: the cold half of world nine -->
+  <div class="signal" id="signal">
+    <canvas class="snowfall" id="snowfall"></canvas>
+    <header class="sig-mast"><span>TRANSMISSION 0.1</span><span>THE SIGNAL</span><span>−4°C · 180.0 FM</span></header>
+    <h2 class="sig-title reveal"><span>THE SIGNAL</span><span>IS COLD</span></h2>
+
+    <div class="sig-scene reveal" id="sigScene">
+      <img src="img/signal.jpg" alt="Neu Angel standing between two white speaker stacks in a frozen forest, bass in hand, liquid chrome swirling around him">
+      <button class="spk-hot" style="left:32.5%;top:59%" aria-label="Play the left speaker"></button>
+      <button class="spk-hot" style="left:68.5%;top:59%" aria-label="Play the right speaker"></button>
+      <p class="sig-hint">CLICK A SPEAKER · SEND THE SIGNAL</p>
+    </div>
+
+    <div class="sig-log reveal" id="sigLog">
+      <p>&gt; 03:00 · SIGNAL DETECTED IN THE TREES</p>
+      <p>&gt; SOURCE: TWO SPEAKERS, ONE BASS, NO FACE</p>
+      <p>&gt; MESSAGE: THE COLD IS WHERE YOU HEAR EVERYTHING</p>
+      <p>&gt; STATUS: STILL BROADCASTING · FOR COLE</p>
+    </div>
+
+    <div class="tuner reveal">
+      <div class="tune-view">
+        <img id="tuneImg" src="img/window.jpg" alt="Neu Angel climbing out through a window, sepia">
+        <div class="tune-static" id="tuneStatic"></div>
+        <div class="tune-found" id="tuneFound">SIGNAL FOUND<br><small>THE WAY OUT WAS ALWAYS THE WINDOW</small></div>
+      </div>
+      <div class="tune-ctrl">
+        <p class="kicker">FIND THE SIGNAL</p>
+        <div class="tune-read"><span id="tuneF">101.3</span><small>FM</small></div>
+        <input type="range" id="tuneR" min="87.5" max="200" step="0.1" value="101.3" aria-label="Tune the frequency">
+        <p class="tune-hint">DRAG UNTIL THE PICTURE CLEARS. HINT: THE NUMBER THE GATES COUNT TO.</p>
+      </div>
+    </div>
+
+    <div class="frost-row">
+      <figure class="frost reveal"><img src="img/bassport.jpg" alt="Neu Angel holding a red bass across his shoulders, flag scarf, white shoes"><figcaption><b>HOLD THE NOTE</b><span>Bass on the shoulders, flag on the neck, white shoes on the grass.</span></figcaption></figure>
+      <figure class="frost reveal"><img src="img/window.jpg" alt="Neu Angel climbing through a window"><figcaption><b>THE WAY OUT</b><span>Every house has a window. Every signal finds a way out.</span></figcaption></figure>
+    </div>
+  </div>
+  <button class="halo dark" style="left:4%;top:44%" aria-label="Hidden halo"></button>
+</section>
+
+<!-- ================= 09 FOR COLE ================= -->
+<section class="world w-cole" id="cole" data-bottom="#04060f" data-name="FOR COLE" data-full="WORLD TEN · IN LOVING MEMORY" data-bg="#0a1230" data-fg="#fff"
+  data-line="This world is for Cole. He's the one standing behind, holding on, like always. Light a candle with me.">
+  <div class="cole-stars" id="coleStars"></div>
+  <p class="kicker">10 · IN LOVING MEMORY</p>
+  <h2 class="cole-name">Cole</h2>
+  <div class="cole-frame reveal">
+    <img src="img/cole2.jpg" alt="Cole, standing behind his friend in their school blazers, holding on. Written beside them: I love you, paint the heavens">
+    <div class="cole-halo"></div><span class="cole-tag">COLE</span>
+  </div>
+  <div class="cole-words reveal">
+    <p>Always the one standing behind us, holding on.</p>
+    <p>Every world on this site carries a little of you. The wings at the end of the odyssey are for you.</p>
+    <p class="cole-forever">Forever Kore Kin.</p>
+    <img class="cole-sig" src="img/sig-w.png" alt="Neu Angel signature">
+  </div>
+  <div class="candle-zone">
+    <button class="btn glass candle-btn" id="candleBtn">Light a candle for Cole</button>
+    <p class="candle-n" id="candleN"></p>
+    <div class="candles" id="candles"></div>
+  </div>
+  <button class="halo" style="left:8%;top:62%" aria-label="Hidden halo"></button>
+</section>
+
+<!-- ================= 10 MAISON ================= -->
+<section class="world w-maison" id="maison" data-name="MAISON" data-full="WORLD ELEVEN · MAISON DU SEIGNEUR" data-bg="#000" data-fg="#fff"
+  data-line="House of the Lord, the last world. Leave your name at the gate, then keep scrolling to the very end. I have somewhere to be.">
+  <div class="feathers" id="feathers2"></div>
+  <p class="kicker">11 · THE LAST WORLD</p>
+  <h2 class="mai-gothic">Maison du Seigneur</h2>
+  <p class="mai-sub">NEU ANGEL · FLAURAL KORE HOMME</p>
+  <div class="cathedral reveal">
+    <svg class="mai-orbit" viewBox="0 0 200 200"><defs><path id="op" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#op">ONE EIGHTY · COMMIT OR DIE · NEU ANGEL · FKH ·</textPath></text></svg>
+    <svg viewBox="0 0 900 520" aria-hidden="true">
+      <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs>
+      <g fill="url(#cg)" stroke="#fff" stroke-width="1.5">
+        <path d="M150 520V320l25-60 25 60v200z"/><path d="M700 520V320l25-60 25 60v200z"/>
+        <path d="M220 520V200l40-110 40 110v320z"/><path d="M600 520V200l40-110 40 110v320z"/>
+        <path d="M300 520V310h300v210z"/>
+        <path d="M390 520V150l60-110 60 110v370z"/>
+      </g>
+      <g stroke="#fff" stroke-width="3" fill="none"><path d="M450 0v40M436 14h28"/><path d="M260 60v30M250 72h20"/><path d="M640 60v30M630 72h20"/></g>
+      <circle cx="450" cy="215" r="30" fill="none" stroke="#fff" stroke-width="2"/><circle cx="450" cy="215" r="16" fill="none" stroke="#fff"/>
+      <g fill="none" stroke="#fff" stroke-width="1.2" opacity=".8"><path d="M245 300v-50a15 15 0 0 1 30 0v50z"/><path d="M625 300v-50a15 15 0 0 1 30 0v50z"/><path d="M330 420v-60a14 14 0 0 1 28 0v60z"/><path d="M542 420v-60a14 14 0 0 1 28 0v60z"/></g>
+    </svg>
+    <div class="arch"><img src="img/glowbass.jpg" alt="Neu Angel with a red bass, face covered by a flag scarf, light glowing at his feet"></div>
+  </div>
+  <div class="dedication reveal">
+    <img src="img/sig-w.png" alt="Neu Angel">
+    <p>This house is dedicated to Cole, to my grandma,<br>and to every angel who shaped it.</p>
+  </div>
+  <div class="choir glass reveal">
+    <h3>Join the choir</h3>
+    <p>Be first through the gate when the next drop and the next world open. No noise, only signal.</p>
+    <form id="choir"><input type="email" required placeholder="YOUR EMAIL" aria-label="Email"><button class="btn solid">Enter ✦</button></form>
+    <div class="ok" id="choirOk"></div>
+  </div>
+  <footer class="foot">
+    <div class="foot-big">NEU ANGEL FKH ✦ FOR COLE ✦</div>
+    <div class="foot-row">
+      <div><a href="#" aria-label="Instagram">INSTAGRAM</a><a href="#" aria-label="TikTok">TIKTOK</a><a href="#" aria-label="Email">CONTACT</a></div>
+      <div>© MMXXVI NEU ANGEL · FLAURAL KORE HOMME · ALL WORLDS RESERVED</div>
+    </div>
+  </footer>
+  <button class="halo" style="right:10%;top:20%" aria-label="Hidden halo"></button>
+</section>
+</main>
+
+<script src="lib/lenis.min.js"></script>
+<script src="app.js"></script>
+<script src="gl.js"></script>
+</body>
+</html>
