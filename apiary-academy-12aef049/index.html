@@ -10,7 +10,7 @@
 <link rel="icon" href="https://apiaryacademy.co.za/wp-content/uploads/2024/09/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#1d1a2b; --slate:#2f3542; --slate-2:#4a4f63;
@@ -45,14 +45,25 @@ h1,h2,h3,h4{font-family:'Fredoka',sans-serif;line-height:1.08;font-weight:600}
 .hl{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--pick) 75%,#fff) 58%);padding:0 .15em;border-radius:4px;transition:background .4s}
 
 /* ===== loader ===== */
-#loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#ffd25a,#ff9a2a 55%,#ff6a3d);transition:opacity .8s,visibility .8s;text-align:center;color:var(--ink)}
+#loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#4a2a12 0,#24152e 45%,#120c1a 100%);transition:opacity .9s,visibility .9s;text-align:center;color:#ffe9a8;overflow:hidden}
+#loader::before{content:"";position:absolute;width:70vmin;height:70vmin;left:50%;top:42%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,200,61,.35),transparent 65%);animation:halo 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes halo{50%{transform:translate(-50%,-50%) scale(1.15);opacity:.6}}
 #loader.gone{opacity:0;visibility:hidden}
-.ld-comb{width:min(300px,70vw);margin:0 auto}
-.ld-comb .c{fill:rgba(255,255,255,.25);stroke:#fff;stroke-width:3;transition:fill .35s}
-.ld-comb .c.on{fill:#ffe9a8}
-.ld-comb image{clip-path:circle(50%)}
-.ld-pct{font-family:'Fredoka';font-size:3.2rem;font-weight:700;margin-top:.6rem;letter-spacing:.04em}
-.ld-txt{font-family:'Caveat';font-size:1.7rem;margin-top:-.3rem}
+.ld-logo{width:min(300px,62vw);margin:0 auto;position:relative}
+.logo-glow{width:100%;height:auto;overflow:visible;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 6px rgba(255,210,63,.9)) drop-shadow(0 0 22px rgba(255,170,30,.55))}50%{filter:drop-shadow(0 0 12px rgba(255,225,110,1)) drop-shadow(0 0 48px rgba(255,170,30,.9)) drop-shadow(0 0 90px rgba(255,140,0,.45))}}
+.logo-glow .lg-mark>*{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s cubic-bezier(.6,0,.3,1) forwards}
+.logo-glow .lg-mark>*:nth-child(2){animation-delay:.15s}.logo-glow .lg-mark>*:nth-child(3){animation-delay:.3s}.logo-glow .lg-mark>*:nth-child(4){animation-delay:.45s}.logo-glow .lg-line{animation-delay:.6s!important}
+@keyframes draw{to{stroke-dashoffset:0}}
+.logo-glow .lg-hex{fill:rgba(255,210,63,0);transition:fill .5s}
+.logo-glow .lg-hex.on{fill:rgba(255,210,63,.28)}
+.logo-glow .lg-tri{opacity:0;animation:fadeup .6s 1.4s forwards}
+.logo-glow .lg-txt text{opacity:0;animation:fadeup .7s forwards}
+.logo-glow .lg-txt text:nth-child(1){animation-delay:1.1s}.logo-glow .lg-txt text:nth-child(2){animation-delay:1.3s}.logo-glow .lg-txt text:nth-child(3){animation-delay:1.55s}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.nav-logo{height:62px;width:auto}
+.ld-pct{font-family:'Montserrat','Fredoka',sans-serif;font-size:1.3rem;font-weight:700;margin-top:1.4rem;letter-spacing:.35em;color:#ffd23f;text-shadow:0 0 14px rgba(255,200,61,.8)}
+.ld-txt{font-family:'Caveat';font-size:1.8rem;margin-top:.3rem;color:#ffe9a8;opacity:.9}
 .ld-btns{display:flex;gap:1rem;justify-content:center;margin-top:1.4rem;opacity:0;transform:translateY(14px);transition:.5s;pointer-events:none;flex-wrap:wrap}
 .ld-btns.on{opacity:1;transform:none;pointer-events:auto}
 
@@ -65,6 +76,7 @@ header{position:sticky;top:0;z-index:55;background:rgba(255,241,220,.82);backdro
 .brand .orig{height:52px;width:auto}
 .logo-badge{height:58px;width:58px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--honey)}
 .brand .fb{display:none}
+.brand .fb.nav-logo{height:62px;width:auto}
 .links{display:flex;gap:1.3rem;list-style:none;align-items:center}
 .links a{text-decoration:none;font-weight:800;font-size:.95rem;position:relative}
 .links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-5px;height:4px;width:0;border-radius:4px;background:var(--honey);transition:width .25s}
@@ -403,15 +415,11 @@ footer ul{list-style:none;display:grid;gap:.5rem}
 <!-- LOADER -->
 <div id="loader" role="dialog" aria-label="Welcome">
   <div>
-    <svg class="ld-comb" viewBox="0 0 300 300" aria-hidden="true">
-      <defs><clipPath id="ldc"><polygon points="150,95 197.6,122.5 197.6,177.5 150,205 102.4,177.5 102.4,122.5"/></clipPath></defs>
-      <g id="ldCells"></g>
-      <image id="ldLogo" x="98" y="92" width="104" height="116" clip-path="url(#ldc)"/>
-    </svg>
+    <div class="ld-logo"><svg id="ldLogoSvg" class="logo-glow" viewBox="-135 -118 270 345" role="img" aria-label="Apiary Academy Private School" style="color:#ffd23f"><g class="lg-mark" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><polygon class="lg-hex" points="40.00,69.28 20.00,103.92 -20.00,103.92 -40.00,69.28 -20.00,34.64 20.00,34.64"/><polygon class="lg-hex" points="-20.00,34.64 -40.00,69.28 -80.00,69.28 -100.00,34.64 -80.00,0.00 -40.00,0.00"/><polygon class="lg-hex" points="100.00,34.64 80.00,69.28 40.00,69.28 20.00,34.64 40.00,0.00 80.00,0.00"/><polygon class="lg-hex" points="40.00,0.00 20.00,34.64 -20.00,34.64 -40.00,0.00 -20.00,-34.64 20.00,-34.64"/><path class="lg-line" d="M-80 0 L-20 -104 L20 -104 L80 0"/></g><polygon class="lg-tri" points="0,-78 -12,-56 12,-56" fill="currentColor"/><g class="lg-txt" fill="currentColor" font-family="Montserrat,'Fredoka',Arial,sans-serif" font-weight="700" text-anchor="middle"><text x="0" y="152" font-size="36" textLength="214" lengthAdjust="spacing">APIARY</text><text x="0" y="196" font-size="36" textLength="262" lengthAdjust="spacing">ACADEMY</text><text x="0" y="224" font-size="14" font-weight="600" textLength="250" lengthAdjust="spacing">PRIVATE SCHOOL</text></g></svg></div>
     <div class="ld-pct" id="ldPct">0%</div>
-    <div class="ld-txt">Filling the hive with honey…</div>
+    <div class="ld-txt">A space to be yourself. A place to thrive together.</div>
     <div class="ld-btns" id="ldBtns">
-      <button class="btn btn-ink" id="enterSound">🐝 Enter the Hive with sound</button>
+      <button class="btn btn-honey" id="enterSound">🐝 Enter the Hive with sound</button>
       <button class="btn btn-ghost" id="enterQuiet">Enter quietly</button>
     </div>
   </div>
@@ -425,7 +433,7 @@ footer ul{list-style:none;display:grid;gap:.5rem}
     <a href="#hive" class="brand" aria-label="Apiary Academy home">
       <img class="orig" src="https://apiaryacademy.co.za/wp-content/uploads/2024/10/apiary-academy-logo-full.svg" alt="Apiary Academy Private School"
         onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-      <img class="fb logo-badge" src="data:image/webp;base64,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" alt="Apiary Academy Private School logo">
+      <svg id="navLogoSvg" class="fb nav-logo" viewBox="-135 -118 270 345" role="img" aria-label="Apiary Academy Private School" style="color:#3b4252"><g class="lg-mark" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><polygon class="lg-hex" points="40.00,69.28 20.00,103.92 -20.00,103.92 -40.00,69.28 -20.00,34.64 20.00,34.64"/><polygon class="lg-hex" points="-20.00,34.64 -40.00,69.28 -80.00,69.28 -100.00,34.64 -80.00,0.00 -40.00,0.00"/><polygon class="lg-hex" points="100.00,34.64 80.00,69.28 40.00,69.28 20.00,34.64 40.00,0.00 80.00,0.00"/><polygon class="lg-hex" points="40.00,0.00 20.00,34.64 -20.00,34.64 -40.00,0.00 -20.00,-34.64 20.00,-34.64"/><path class="lg-line" d="M-80 0 L-20 -104 L20 -104 L80 0"/></g><polygon class="lg-tri" points="0,-78 -12,-56 12,-56" fill="currentColor"/><g class="lg-txt" fill="currentColor" font-family="Montserrat,'Fredoka',Arial,sans-serif" font-weight="700" text-anchor="middle"><text x="0" y="152" font-size="36" textLength="214" lengthAdjust="spacing">APIARY</text><text x="0" y="196" font-size="36" textLength="262" lengthAdjust="spacing">ACADEMY</text><text x="0" y="224" font-size="14" font-weight="600" textLength="250" lengthAdjust="spacing">PRIVATE SCHOOL</text></g></svg>
     </a>
     <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <ul class="links">
@@ -733,7 +741,7 @@ footer ul{list-style:none;display:grid;gap:.5rem}
   <svg class="drip" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V16 L1436 16 C1432 16 1424.32 18 1424.32 29.799999999999997 A12.32 12.32 0 0 1 1399.68 29.799999999999997 C1399.68 18 1392 16 1388 16 L1345 16 C1341 16 1338.08 18 1338.08 26.799999999999997 A8.58 8.58 0 0 1 1320.92 26.799999999999997 C1320.92 18 1318 16 1314 16 L1262 16 C1258 16 1254.24 18 1254.24 38.2 A9.24 9.24 0 0 1 1235.76 38.2 C1235.76 18 1232 16 1228 16 L1173 16 C1169 16 1166.08 18 1166.08 43.599999999999994 A8.58 8.58 0 0 1 1148.92 43.599999999999994 C1148.92 18 1146 16 1142 16 L1111 16 C1107 16 1104.36 18 1104.36 27.4 A8.36 8.36 0 0 1 1087.64 27.4 C1087.64 18 1085 16 1081 16 L1036 16 C1032 16 1022.64 18 1022.64 26.799999999999997 A13.64 13.64 0 0 1 995.36 26.799999999999997 C995.36 18 986 16 982 16 L949 16 C945 16 941.52 18 941.52 45.4 A9.02 9.02 0 0 1 923.48 45.4 C923.48 18 920 16 916 16 L871 16 C867 16 864.08 18 864.08 46.0 A8.58 8.58 0 0 1 846.92 46.0 C846.92 18 844 16 840 16 L815 16 C811 16 805.0 18 805.0 46.599999999999994 A11.0 11.0 0 0 1 783.0 46.599999999999994 C783.0 18 777 16 773 16 L752 16 C748 16 738.92 18 738.92 26.2 A13.42 13.42 0 0 1 712.08 26.2 C712.08 18 703 16 699 16 L667 16 C663 16 660.36 18 660.36 45.4 A8.36 8.36 0 0 1 643.64 45.4 C643.64 18 641 16 637 16 L611 16 C607 16 599.88 18 599.88 40.0 A11.88 11.88 0 0 1 576.12 40.0 C576.12 18 569 16 565 16 L538 16 C534 16 522.4 18 522.4 28.6 A15.4 15.4 0 0 1 491.6 28.6 C491.6 18 480 16 476 16 L422 16 C418 16 410.6 18 410.6 45.4 A12.1 12.1 0 0 1 386.4 45.4 C386.4 18 379 16 375 16 L314 16 C310 16 304.84 18 304.84 28.0 A10.34 10.34 0 0 1 284.16 28.0 C284.16 18 279 16 275 16 L220 16 C216 16 210.56 18 210.56 38.2 A10.56 10.56 0 0 1 189.44 38.2 C189.44 18 184 16 180 16 L156 16 C152 16 148.8 18 148.8 46.0 A8.8 8.8 0 0 1 131.2 46.0 C131.2 18 128 16 124 16 L103 16 C99 16 93.28 18 93.28 43.0 A10.78 10.78 0 0 1 71.72 43.0 C71.72 18 66 16 62 16 L1 16 C-3 16 17.9 18 17.9 40.599999999999994 A15.4 15.4 0 0 1 -12.9 40.599999999999994 C-12.9 18 8 16 4 16 L0 16Z"/></svg>
   <div class="wrap f-grid">
     <div>
-      <span class="f-logo"><img src="https://apiaryacademy.co.za/wp-content/uploads/2024/10/apiary-academy-logo-full.svg" alt="Apiary Academy Private School" onerror="this.src=document.querySelector('.logo-badge').src;this.style.borderRadius='50%'"></span>
+      <span class="f-logo"><img src="https://apiaryacademy.co.za/wp-content/uploads/2024/10/apiary-academy-logo-full.svg" alt="Apiary Academy Private School" onerror="this.src=window.APIARY_LOGO"></span>
       <p class="f-slogan">A space to be yourself.<br>A place to thrive together.</p>
       <p>Independent Private IEB School · Grade R – 12</p>
     </div>
@@ -805,14 +813,11 @@ Object.assign(window.APIARY,{burst,toast});
 document.addEventListener('click',e=>{ const b=e.target.closest('.btn'); if(b){ burst(e.clientX,e.clientY,14); S.pop(); } });
 
 /* ---------- loader ---------- */
-$('#ldLogo').setAttribute('href',$('.logo-badge').src);
-const cellsG=$('#ldCells'), R=52, cx=150, cy=150, ldCells=[];
-const hexPts=(x,y,r)=>[...Array(6)].map((_,i)=>{const a=Math.PI/180*(60*i-90);return (x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1)}).join(' ');
-[[0,0]].concat([...Array(6)].map((_,i)=>[Math.cos(Math.PI/3*i)*R*1.78,Math.sin(Math.PI/3*i)*R*1.78])).forEach(([dx,dy])=>{ const p=document.createElementNS('http://www.w3.org/2000/svg','polygon'); p.setAttribute('points',hexPts(cx+dx,cy+dy,R)); p.setAttribute('class','c'); cellsG.appendChild(p); ldCells.push(p); });
-const ldOrder=[1,2,3,4,5,6,0];
+const ldHex=$$('#ldLogoSvg .lg-hex');
+window.APIARY_LOGO='data:image/svg+xml;charset=utf-8,'+encodeURIComponent($('#navLogoSvg').outerHTML.replace('class="fb nav-logo"','').replace('id="navLogoSvg"','xmlns="http://www.w3.org/2000/svg" width="540" height="690"'));
 let pct=0; const t0=performance.now(), LD=reduce?300:2400;
 (function count(){ pct=Math.min(100,(performance.now()-t0)/LD*100); $('#ldPct').textContent=Math.floor(pct)+'%';
-  ldOrder.forEach((c,i)=>ldCells[c].classList.toggle('on',pct>=(i+1)*100/7-2));
+  ldHex.forEach((c,i)=>c.classList.toggle('on',pct>=(i+1)*25-3));
   if(pct<100) requestAnimationFrame(count); else $('#ldBtns').classList.add('on'); })();
 function enter(withSound){ setSound(withSound); $('#loader').classList.add('gone'); document.body.classList.remove('locked'); S.chime(); setTimeout(()=>say(worlds[0]),700); setTimeout(()=>{ const f=$('.fab'); f.classList.add('show'); setTimeout(()=>f.classList.remove('show'),5000); },4000); }
 $('#enterSound').onclick=()=>enter(true); $('#enterQuiet').onclick=()=>enter(false);
@@ -865,12 +870,12 @@ pots.forEach(p=>p.addEventListener('click',e=>{ if(p.classList.contains('got')) 
 $('#potCount').onclick=()=>{ const left=pots.filter(p=>!p.classList.contains('got')&&p.isConnected); if(!left.length){ openCert(); return; } const w=left[0].closest('section'); toast(`🐝 Hint: one is hiding in "${w?w.dataset.name:'the hive'}"`); };
 
 /* certificate */
-const logoSrc=$('.logo-badge').src, logoImg=new Image(); logoImg.src=logoSrc;
+const logoImg=new Image(); logoImg.src=window.APIARY_LOGO;
 function drawCert(){ const c=$('#certCanvas'), x=c.getContext('2d'), W=c.width, H=c.height, name=($('#certName').value.trim()||'Super Bee');
   const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#ffe07a'); g.addColorStop(.5,'#ffb13b'); g.addColorStop(1,'#ff7a59'); x.fillStyle=g; x.fillRect(0,0,W,H);
   for(let i=0;i<60;i++){ const hx=(i%10)*130+(Math.floor(i/10)%2)*65, hy=Math.floor(i/10)*150; x.beginPath(); for(let k=0;k<6;k++){ const a=Math.PI/3*k-Math.PI/2; x.lineTo(hx+56*Math.cos(a),hy+56*Math.sin(a)); } x.closePath(); x.strokeStyle='rgba(255,255,255,.25)'; x.lineWidth=4; x.stroke(); }
   x.fillStyle='rgba(255,255,255,.92)'; x.beginPath(); x.roundRect(60,60,W-120,H-120,40); x.fill(); x.strokeStyle='#ffa21f'; x.lineWidth=10; x.stroke();
-  if(logoImg.complete&&logoImg.naturalWidth){ x.save(); x.beginPath(); x.arc(W/2,190,90,0,Math.PI*2); x.clip(); x.drawImage(logoImg,W/2-90,100,180,180); x.restore(); }
+  if(logoImg.complete&&logoImg.naturalWidth){ x.drawImage(logoImg,W/2-70,84,140,179); }
   x.textAlign='center'; x.fillStyle='#1d1a2b'; x.font='700 64px Fredoka, sans-serif'; x.fillText('Official Honey Hunter',W/2,350);
   x.font='600 30px Nunito, sans-serif'; x.fillStyle='#4a4f63'; x.fillText('This certificate is proudly awarded to',W/2,410);
   x.font='700 96px Caveat, cursive'; x.fillStyle='#f07a0a'; x.fillText(name,W/2,520);
