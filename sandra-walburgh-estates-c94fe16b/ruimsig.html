@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruimsig development · Sandra Walburgh Estates</title>
+<meta name="description" content="Watch a concept home rise on Sandra Walburgh Estates' new land in Ruimsig, Roodepoort, from survey pegs to the finished garden.">
+<meta name="theme-color" content="#07040b">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ruimsig.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235E239D'/%3E%3Cpath d='M12 30 32 13l20 17' fill='none' stroke='white' stroke-width='3'/%3E%3Ctext x='32' y='50' text-anchor='middle' font-family='Georgia' font-size='19' fill='white'%3ESW%3C/text%3E%3C/svg%3E">
+</head>
+<body class="studio">
+
+<header class="hdr" id="hdr">
+  <a class="brand" href="index.html" aria-label="Sandra Walburgh Estates, home">
+    <svg class="mono" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 30 32 9l25 21" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 26v28h36V26" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/><text x="32" y="47" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="20" fill="currentColor" letter-spacing="1">SW</text></svg>
+    <span class="bt"><span class="bn">Sandra Walburgh</span><span class="bs">Estates</span></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html#residences">Residences</a>
+    <a href="index.html#atelier">Blueprints</a>
+    <a href="ruimsig.html" aria-current="page">Ruimsig</a>
+    <a href="index.html#care">How we care</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn btn-line hdr-cta" href="https://wa.me/27829752596?text=Hi%20Sandra%2C%20I%27d%20like%20to%20hear%20about%20the%20Ruimsig%20development" target="_blank" rel="noopener">Register interest</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main class="st" id="st">
+  <div class="st-gl" id="stGl"></div>
+
+  <div class="st-title">
+    <p class="kicker">Ruimsig · Roodepoort · Concept 01</p>
+    <h1>The Ruimsig <em>Residence</em></h1>
+    <p class="st-sub">Sandra Walburgh Estates has bought land in Ruimsig and will be building on it. This is a concept home, going up in real time, to show how a family house could sit on the land.</p>
+  </div>
+
+  <ol class="st-phases" id="phases"></ol>
+
+  <aside class="st-sched" id="sched">
+    <p class="kicker">Schedule of rooms</p>
+    <ul id="schedList"></ul>
+    <div class="st-total"><span>Under roof</span><b id="totArea">—</b></div>
+  </aside>
+
+  <div class="st-views">
+    <div class="seg sm" id="mode"><button class="on" data-m="solid">Solid</button><button data-m="xray">X-ray</button><button data-m="blueprint">Blueprint</button></div>
+    <button class="chip" id="walk">Walk inside</button>
+    <button class="chip" id="plan">Plan view</button>
+    <button class="chip on" id="lbls">Room labels</button>
+  </div>
+
+  <p class="st-room" id="stRoom"></p>
+
+  <div class="st-bar">
+    <button class="st-play" id="play" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="playIcon" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+    <div class="st-track" id="track">
+      <div class="st-fill" id="fill"></div>
+      <div class="st-ticks" id="ticks"></div>
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Construction progress">
+    </div>
+    <p class="st-pct"><b id="pct">0%</b><span id="phaseName">Survey &amp; pegging</span></p>
+    <div class="seg sm" id="speed"><button data-s=".5">0.5×</button><button class="on" data-s="1">1×</button><button data-s="2">2×</button></div>
+  </div>
+
+  <p class="st-note">Concept for illustration only. Final plans will follow the architect's drawings and council approval.</p>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="assets/ruimsig.js"></script>
+</body>
+</html>

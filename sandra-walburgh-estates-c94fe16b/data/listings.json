@@ -1,0 +1,356 @@
+{
+ "source": "https://www.property24.com/estate-agents/sandra-walburgh-estates/36782",
+ "captured": "2026-12-04",
+ "team": [
+  {
+   "name": "Sandra Hendricks",
+   "role": "Principal Property Practitioner",
+   "img": "294704570",
+   "slug": "sandra"
+  },
+  {
+   "name": "Shandre Mangera",
+   "role": "Candidate Property Practitioner",
+   "img": "337628628",
+   "slug": "shandre"
+  },
+  {
+   "name": "Carolynn Williams",
+   "role": "Candidate Property Practitioner",
+   "img": "370806413",
+   "slug": "carolynn"
+  }
+ ],
+ "listings": [
+  {
+   "id": "117834564",
+   "deal": "sale",
+   "sub": "Discovery",
+   "area": "Roodepoort",
+   "price": 1999000,
+   "type": "House",
+   "bed": 4,
+   "bath": 2,
+   "park": 3,
+   "size": "",
+   "agent": "Sandra Hendricks",
+   "photos": [
+    "390585156",
+    "390585157",
+    "390585158",
+    "390585159"
+   ],
+   "url": "https://www.property24.com/for-sale/discovery/roodepoort/gauteng/671/117834564",
+   "blurb": "Four bedrooms in Discovery Selwyn, laid out for family life and easy entertaining.",
+   "cover": 1
+  },
+  {
+   "id": "117607994",
+   "deal": "sale",
+   "sub": "Helikon Park",
+   "area": "Randfontein",
+   "price": 1995000,
+   "type": "House",
+   "bed": 4,
+   "bath": 3,
+   "park": 7,
+   "size": "",
+   "agent": "Sandra Hendricks",
+   "photos": [
+    "386333503",
+    "386333504",
+    "386333505",
+    "386333506"
+   ],
+   "url": "https://www.property24.com/for-sale/helikon-park/randfontein/gauteng/4569/117607994",
+   "blurb": "Seven parking bays. If you collect cars or run a trade from home, start here.",
+   "cover": 1
+  },
+  {
+   "id": "117849473",
+   "deal": "sale",
+   "sub": "Sophiatown",
+   "area": "Johannesburg",
+   "price": 1250000,
+   "type": "House",
+   "bed": 4,
+   "bath": 1,
+   "park": 4,
+   "size": "503 m² erf",
+   "agent": "Shandre Mangera",
+   "photos": [
+    "390935333",
+    "390880856",
+    "390935334",
+    "390935335"
+   ],
+   "url": "https://www.property24.com/for-sale/sophiatown/johannesburg/gauteng/13857/117849473",
+   "blurb": "A quiet stretch of Morris Street, with space, character and room to make it yours.",
+   "cover": 1
+  },
+  {
+   "id": "117736806",
+   "deal": "sale",
+   "sub": "Fontainebleau",
+   "area": "Randburg",
+   "price": 1250000,
+   "type": "Apartment",
+   "bed": 3,
+   "bath": 2,
+   "park": 2,
+   "size": "140 m² floor",
+   "agent": "Sandra Hendricks",
+   "photos": [
+    "388738071",
+    "388738072",
+    "388738073",
+    "388738074"
+   ],
+   "url": "https://www.property24.com/for-sale/fontainebleau/randburg/gauteng/4433/117736806",
+   "blurb": "A sunny three-bedroom apartment in a sought-after pocket of Randburg.",
+   "cover": 2
+  },
+  {
+   "id": "117602796",
+   "deal": "sale",
+   "sub": "Discovery",
+   "area": "Roodepoort",
+   "price": 1350000,
+   "type": "Industrial",
+   "bed": 0,
+   "bath": 0,
+   "park": 0,
+   "size": "495 m² floor",
+   "agent": "Sandra Hendricks",
+   "photos": [
+    "386235027",
+    "386235028",
+    "386235037",
+    "386235030"
+   ],
+   "url": "https://www.property24.com/for-sale/discovery/roodepoort/gauteng/671/117602796",
+   "blurb": "A 495 m² factory floor in Discovery, practical space for a growing operation.",
+   "cover": 4
+  },
+  {
+   "id": "117714660",
+   "deal": "sale",
+   "sub": "Little Falls",
+   "area": "Roodepoort",
+   "price": 1150000,
+   "type": "Apartment",
+   "bed": 2,
+   "bath": 3,
+   "park": 2,
+   "size": "149 m² floor",
+   "agent": "Sandra Hendricks",
+   "photos": [
+    "389147791",
+    "389147793",
+    "389147794",
+    "389147795"
+   ],
+   "url": "https://www.property24.com/for-sale/little-falls/roodepoort/gauteng/736/117714660",
+   "blurb": "149 m² of unit, larger than many houses at this price, and lock-up-and-go.",
+   "cover": 1
+  },
+  {
+   "id": "117811002",
+   "deal": "sale",
+   "sub": "Westdene",
+   "area": "Johannesburg",
+   "price": 790000,
+   "type": "Apartment",
+   "bed": 2,
+   "bath": 1.5,
+   "park": 2,
+   "size": "106 m² floor",
+   "agent": "Sandra Hendricks",
+   "photos": [
+    "390151156",
+    "390151170",
+    "390151158",
+    "390151160"
+   ],
+   "url": "https://www.property24.com/for-sale/westdene/johannesburg/gauteng/4178/117811002",
+   "blurb": "A welcoming Westdene apartment that balances relaxed and convenient.",
+   "cover": 1
+  },
+  {
+   "id": "117722750",
+   "deal": "sale",
+   "sub": "Florida",
+   "area": "Roodepoort",
+   "price": 599000,
+   "type": "Apartment",
+   "bed": 2,
+   "bath": 1,
+   "park": 1,
+   "size": "",
+   "agent": "Sandra Hendricks",
+   "photos": [
+    "388468625",
+    "388468626",
+    "388468627",
+    "388468628"
+   ],
+   "url": "https://www.property24.com/for-sale/florida/roodepoort/gauteng/1574/117722750",
+   "blurb": "Practical, comfortable and priced for a first purchase.",
+   "cover": 1
+  },
+  {
+   "id": "117681535",
+   "deal": "sale",
+   "sub": "Discovery",
+   "area": "Roodepoort",
+   "price": 550000,
+   "type": "Apartment",
+   "bed": 2,
+   "bath": 1,
+   "park": 1,
+   "size": "",
+   "agent": "Sandra Hendricks",
+   "photos": [
+    "387688224",
+    "387688204",
+    "387688206",
+    "387688207"
+   ],
+   "url": "https://www.property24.com/for-sale/discovery/roodepoort/gauteng/671/117681535",
+   "blurb": "Room to live, work and relax, close to the N1 and Clearwater.",
+   "cover": 1
+  },
+  {
+   "id": "117791504",
+   "deal": "sale",
+   "sub": "Florida",
+   "area": "Roodepoort",
+   "price": 499000,
+   "type": "Apartment",
+   "bed": 2,
+   "bath": 2,
+   "park": 1,
+   "size": "109 m² floor",
+   "agent": "Shandre Mangera",
+   "photos": [
+    "389782798",
+    "389782797",
+    "389782799",
+    "389782800"
+   ],
+   "url": "https://www.property24.com/for-sale/florida/roodepoort/gauteng/1574/117791504",
+   "blurb": "109 m² of light and two bathrooms, under half a million.",
+   "cover": 1
+  },
+  {
+   "id": "117840102",
+   "deal": "rent",
+   "sub": "Honeydew",
+   "area": "Roodepoort",
+   "price": 13500,
+   "type": "House",
+   "bed": 2,
+   "bath": 2,
+   "park": 1,
+   "size": "2 ha stand",
+   "agent": "Sandra Hendricks",
+   "photos": [
+    "390697262",
+    "390697263",
+    "390697264",
+    "390697265"
+   ],
+   "url": "https://www.property24.com/to-rent/honeydew/roodepoort/gauteng/716/117840102",
+   "blurb": "Wooden floors, open-plan living and two hectares of leafy Honeydew around it.",
+   "cover": 1
+  },
+  {
+   "id": "117759716",
+   "deal": "rent",
+   "sub": "Georginia",
+   "area": "Roodepoort",
+   "price": 15000,
+   "type": "House",
+   "bed": 3,
+   "bath": 1,
+   "park": 1,
+   "size": "",
+   "agent": "Sandra Hendricks",
+   "photos": [
+    "389174594",
+    "389174595",
+    "389174596",
+    "389174597"
+   ],
+   "url": "https://www.property24.com/to-rent/georginia/roodepoort/gauteng/676/117759716",
+   "blurb": "Bright, spacious and set up for entertaining.",
+   "cover": 1
+  },
+  {
+   "id": "117702924",
+   "deal": "rent",
+   "sub": "Cedar Creek",
+   "area": "Randburg",
+   "price": 18000,
+   "type": "Apartment",
+   "bed": 2,
+   "bath": 1,
+   "park": 1,
+   "size": "69 m² floor",
+   "agent": "Sandra Hendricks",
+   "photos": [
+    "388088885",
+    "388088886",
+    "388088887",
+    "388088888"
+   ],
+   "url": "https://www.property24.com/to-rent/cedar-creek/randburg/gauteng/12837/117702924",
+   "blurb": "A furnished two-bedroom flat with a tidy, easy layout.",
+   "cover": 1
+  },
+  {
+   "id": "117692363",
+   "deal": "rent",
+   "sub": "Dainfern",
+   "area": "Sandton",
+   "price": 13800,
+   "type": "Apartment",
+   "bed": 3,
+   "bath": 2,
+   "park": 2,
+   "size": "",
+   "agent": "Sandra Hendricks",
+   "photos": [
+    "388665700",
+    "387921561",
+    "387888028",
+    "388665701"
+   ],
+   "url": "https://www.property24.com/to-rent/dainfern/sandton/gauteng/10865/117692363",
+   "blurb": "Three bedrooms inside the Dainfern enclave, with flowing living spaces.",
+   "cover": 1
+  },
+  {
+   "id": "117801272",
+   "deal": "rent",
+   "sub": "Witpoortjie",
+   "area": "Roodepoort",
+   "price": 6000,
+   "type": "Apartment",
+   "bed": 1,
+   "bath": 1,
+   "park": 2,
+   "size": "",
+   "agent": "Sandra Hendricks",
+   "photos": [
+    "390810596",
+    "389965003",
+    "389965008",
+    "389965004"
+   ],
+   "url": "https://www.property24.com/to-rent/witpoortjie/roodepoort/gauteng/813/117801272",
+   "blurb": "An easy-going one-bedroom flat with an open, flowing layout.",
+   "cover": 2
+  }
+ ]
+}
