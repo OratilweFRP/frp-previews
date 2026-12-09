@@ -7,6 +7,7 @@
 <meta name="description" content="Arts and Crafts Café at Prison Break Market, Johannesburg. Paint on canvas, tote bags, masks and more. Sip and paint, paint by number, no pressure, no rules.">
 <meta name="theme-color" content="#17161c">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="features.css">
 </head>
 <body class="locked">
 
@@ -63,7 +64,7 @@
 <nav class="nav glass" id="nav" aria-label="Rooms of the studio">
   <a class="nav-logo" href="#home" data-go="0" aria-label="Home"><svg><use href="#mark"/></svg></a>
   <div class="nav-links" id="navLinks"></div>
-  <button class="nav-book" data-go="8">Book</button>
+  <button class="nav-book" data-go="visit">Book</button>
 </nav>
 
 <aside class="hud" aria-hidden="true">
@@ -103,6 +104,34 @@
   </div>
 </div>
 
+<div id="pay" role="dialog" aria-modal="true" aria-labelledby="payT">
+  <div class="pay-in">
+    <p class="pay-k">Secure payment</p>
+    <h3 id="payT">Pay</h3>
+    <p class="pay-amt" id="payAmt">R0</p>
+    <p class="pay-note">On the live site, this button opens the café&#8217;s secure card payment page. This preview never asks for card details.</p>
+    <div class="pay-btns"><button class="btn solid" id="payOk">Pay now (demo)</button><button class="btn ghost" id="payNo">Cancel</button></div>
+  </div>
+</div>
+<div id="owner" role="dialog" aria-modal="true" aria-label="Café owner view">
+  <div class="ow-in" data-lenis-prevent>
+    <header class="ow-head">
+      <div><p class="ow-k">Café owner view</p><h2 id="owHello">Good afternoon</h2><p class="small">Sample numbers for the demo, plus anything you book, buy or join on this page.</p></div>
+      <button class="btn ghost" id="owClose">Close</button>
+    </header>
+    <div class="ow-kpis" id="owKpis"></div>
+    <div class="ow-grid">
+      <section class="ow-card"><h3>Seats booked, next five open days</h3><div class="ow-bars" id="owBars"></div><div class="ow-tip" id="owTip"></div></section>
+      <section class="ow-card"><h3>Running on autopilot</h3><div class="ow-auto" id="owAuto"></div></section>
+    </div>
+    <section class="ow-card"><h3>Coming up</h3><div class="scroll"><table class="ow-table stack" id="owTable"></table></div></section>
+    <div class="ow-grid">
+      <section class="ow-card"><h3>Gift vouchers sold</h3><ul class="ow-list" id="owV"></ul></section>
+      <section class="ow-card"><h3>Event tickets and waitlist</h3><ul class="ow-list" id="owE"></ul></section>
+    </div>
+    <div class="ow-toast" id="owToast" aria-live="polite"></div>
+  </div>
+</div>
 <main id="main">
 
 <!-- ================= 01 HOME ================= -->
@@ -120,8 +149,8 @@
     </h1>
     <p class="home-sub">A creative escape at Prison Break Market. Paint on a canvas, a tote bag, a wooden mask or whatever you like. A calm, welcoming space for grown-ups and children alike, whether you’re a beginner or you’ve painted for years. <em>No pressure, no rules.</em></p>
     <div class="home-cta">
-      <button class="btn solid" data-go="8">Book a session</button>
-      <button class="btn ghost" data-go="1">Walk the studio</button>
+      <button class="btn solid" data-go="visit">Book a session</button>
+      <button class="btn ghost" data-go="studio">Walk the studio</button>
     </div>
   </div>
   <div class="scrollcue">Scroll · the brush will lead<i></i></div>
@@ -218,7 +247,7 @@
         <div><b>Paint</b><span>the café supplies every colour and brush</span></div>
       </div>
       <p class="small reveal">Planning a group? Ask about group sessions when you book.</p>
-      <button class="btn solid reveal" data-book="Sip &amp; Paint" data-go="8">Book a sip &amp; paint</button>
+      <button class="btn solid reveal" data-book="Sip &amp; Paint" data-go="visit">Book a sip &amp; paint</button>
     </div>
   </div>
   <button class="drop" style="right:6%;bottom:12%" aria-label="Hidden paint drop"></button>
@@ -264,6 +293,78 @@
   <button class="drop" style="right:4%;top:40%" aria-label="Hidden paint drop"></button>
 </section>
 
+<!-- ================= WHAT'S ON ================= -->
+<section class="world w-events" id="events" data-name="What&#8217;s On" data-full="WHAT&#8217;S ON" data-bg="#f6f3ee" data-acc="#d4878a"
+  data-line="What's on! Sip and paint nights, holiday mornings and workshops. Watch the countdown and grab a seat before they're gone.">
+  <div class="wrap">
+    <p class="eyebrow reveal">What&#8217;s on</p>
+    <h2 class="big reveal">Something to <em>look forward to.</em></h2>
+    <p class="lede reveal">Evenings, workshops and holiday sessions with a set number of seats. When they&#8217;re gone, they&#8217;re gone.</p>
+    <article class="next-ev reveal" id="nextEv">
+      <div class="ne-art"><canvas aria-hidden="true"></canvas><span class="ne-badge">Next up</span></div>
+      <div class="ne-body">
+        <p class="ne-kind">Sip &amp; paint night</p>
+        <h3 id="neTitle">Golden hour over the Highveld</h3>
+        <p class="ne-when" id="neWhen"></p>
+        <div class="count" id="count" aria-live="off">
+          <div><b id="cD">0</b><span>days</span></div><div><b id="cH">0</b><span>hours</span></div><div><b id="cM">0</b><span>min</span></div><div><b id="cS">0</b><span>sec</span></div>
+        </div>
+        <div class="seats"><div class="seat-row" id="seatRow" aria-hidden="true"></div><p id="seatTxt"></p></div>
+        <p class="ne-incl">R320 a person. Includes a 30 &times; 40 cm canvas with a design to follow, every colour and brush, and a host to guide you.</p>
+        <div class="ne-buy">
+          <span class="stepper sm"><button type="button" id="tMinus" aria-label="Fewer tickets">&minus;</button><output id="tN">2</output><button type="button" id="tPlus" aria-label="More tickets">+</button></span>
+          <button class="btn solid" id="tBuy">Get 2 tickets &middot; R640</button>
+        </div>
+        <div class="ne-share"><a class="lnk" id="shareWA" href="#" target="_blank" rel="noopener">Invite friends on WhatsApp</a><button class="lnk" id="shareCopy" type="button">Copy the link</button></div>
+        <div class="ticket" id="ticket" hidden></div>
+      </div>
+    </article>
+    <div class="ev-list" id="evList"></div>
+    <form class="waitlist reveal" id="waitForm">
+      <div><h3>Be first to know.</h3><p>New nights sell out fast. Join the list and get a WhatsApp before tickets open to everyone else.</p></div>
+      <div class="wl-fields"><input id="wlName" placeholder="Your name" autocomplete="name" aria-label="Your name" required><input id="wlPhone" type="tel" inputmode="tel" placeholder="WhatsApp number" autocomplete="tel" aria-label="WhatsApp number" required><button class="btn solid" type="submit">Join the list</button></div>
+      <p class="wl-done" id="wlDone" aria-live="polite"></p>
+    </form>
+    <p class="small sample">Sample events, dates and prices, to show how it works. The café sets the real ones.</p>
+  </div>
+  <button class="drop" style="right:7%;top:14%" aria-label="Hidden paint drop"></button>
+</section>
+
+<!-- ================= GIFT VOUCHERS ================= -->
+<section class="world w-vouch" id="vouchers" data-name="Gift Vouchers" data-full="GIFT VOUCHERS" data-bg="#241c22" data-acc="#d9a441"
+  data-line="Gift vouchers. Pick an amount, write a message, and send it straight to someone on WhatsApp. Perfect for Christmas.">
+  <div class="wrap">
+    <p class="eyebrow reveal">Gift vouchers</p>
+    <h2 class="big reveal">Give someone <em>an afternoon.</em></h2>
+    <p class="lede reveal">The easiest present this December: a voucher they can spend on any canvas, tote, mask or session. It arrives on WhatsApp in seconds.</p>
+    <div class="vgrid">
+      <form class="vform reveal" id="vForm">
+        <fieldset class="amts" id="vAmts"><legend>Amount</legend></fieldset>
+        <div class="row2"><label>To<input id="vTo" maxlength="24" placeholder="Their name" required></label><label>From<input id="vFrom" maxlength="24" placeholder="Your name" required></label></div>
+        <label>Message<textarea id="vMsg" rows="3" maxlength="140" placeholder="Go make something beautiful."></textarea></label>
+        <label>Their WhatsApp number (optional)<input id="vPhone" type="tel" inputmode="tel" placeholder="So we can send it for you"></label>
+        <p class="book-warn" id="vWarn"></p>
+        <button class="btn solid" type="submit" id="vBuy">Buy voucher &middot; R250</button>
+      </form>
+      <div class="vcard-wrap reveal">
+        <div class="vcard" id="vCard" data-tilt>
+          <canvas class="vc-bg" aria-hidden="true"></canvas>
+          <div class="vc-in">
+            <div class="vc-top"><svg class="vc-mark"><use href="#mark"/></svg><span>Gift voucher</span></div>
+            <p class="vc-for">A gift for <b id="vcTo">someone special</b></p>
+            <p class="vc-amt" id="vcAmt">R250</p>
+            <p class="vc-msg" id="vcMsg">Go make something beautiful.</p>
+            <div class="vc-foot"><span>From <b id="vcFrom">you</b></span><span class="vc-code" id="vcCode">GIFT-&middot;&middot;&middot;&middot;</span></div>
+            <p class="vc-where">Spend it at Arts and Crafts Café &middot; Shed 3, Prison Break Market</p>
+          </div>
+        </div>
+        <div class="vdone" id="vDone" hidden></div>
+      </div>
+    </div>
+  </div>
+  <button class="drop" style="left:5%;top:20%" aria-label="Hidden paint drop"></button>
+</section>
+
 <!-- ================= 07 GALLERY ================= -->
 <section class="world w-gal" id="gallery" data-name="Gallery" data-full="THE DRYING LINE" data-bg="#e9e4db" data-acc="#d4878a"
   data-line="The drying line. Fresh work hangs here. Tap a picture to see it bigger.">
@@ -286,6 +387,14 @@
     <p class="eyebrow reveal">Reviews</p>
     <h2 class="big reveal">Leave your <em>mark.</em></h2>
     <p class="lede reveal">Been to the café? Pin a note to the wall and tell the next person what to paint.</p>
+    <div class="rate reveal" id="rate">
+      <div><h3>Just painted with us?</h3><p>Tap the stars. It takes ten seconds and helps the next family find us.</p></div>
+      <div class="stars" id="stars" role="radiogroup" aria-label="Rate your visit"></div>
+      <div class="rate-next" id="rateNext" hidden>
+        <p id="rateThanks"></p>
+        <div class="rate-btns"><a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=Arts+and+Crafts+Cafe+Prison+Break+Market" target="_blank" rel="noopener">Post it on Google</a><button class="btn ghost" type="button" id="ratePin">Pin a note here</button><a class="btn ghost" id="ratePrivate" href="https://wa.me/27695062420" target="_blank" rel="noopener">Tell the café privately</a></div>
+      </div>
+    </div>
     <div class="wall-grid">
       <form class="note-form reveal" id="noteForm">
         <label>Your name<input id="nName" maxlength="40" required autocomplete="name"></label>
@@ -300,6 +409,21 @@
   <button class="drop" style="right:20%;top:10%" aria-label="Hidden paint drop"></button>
 </section>
 
+<!-- ================= GOOD TO KNOW ================= -->
+<section class="world w-faq" id="faq" data-name="Good to Know" data-full="GOOD TO KNOW" data-bg="#e9e4db" data-acc="#7fa08a"
+  data-line="Good to know. The questions everyone asks, answered before you even have to send a message.">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="eyebrow reveal">Good to know</p>
+      <h2 class="big reveal">Before you <em>ask.</em></h2>
+      <p class="lede reveal">The answers people usually message for, all in one place.</p>
+      <a class="btn solid reveal" href="https://wa.me/27695062420" target="_blank" rel="noopener">Still curious? WhatsApp us</a>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+  <button class="drop" style="right:12%;bottom:10%" aria-label="Hidden paint drop"></button>
+</section>
+
 <!-- ================= 09 VISIT & BOOK ================= -->
 <section class="world w-visit" id="visit" data-name="Visit &amp; Book" data-full="VISIT &amp; BOOK" data-bg="#17161c" data-acc="#d9a441"
   data-line="Last stop! Build your booking and send it straight to the café on WhatsApp. See you at Shed 3.">
@@ -307,23 +431,26 @@
     <div>
       <p class="eyebrow reveal">Visit &amp; book</p>
       <h2 class="big reveal">Save your <em>seat.</em></h2>
-      <form class="book" id="book">
+      <form class="book" id="book" novalidate>
         <fieldset class="exp" id="expList"><legend>What would you like to do?</legend></fieldset>
-        <div class="row2">
-          <label>Day<input type="date" id="bDate" required></label>
-          <label>Time<select id="bTime"></select></label>
-        </div>
+        <label>Day<input type="date" id="bDate" required></label>
+        <fieldset class="slots-f"><legend>Pick a time <small>seats left in each session</small></legend><div class="slots" id="slots"></div></fieldset>
         <div class="row2">
           <label>How many people?
-            <span class="stepper"><button type="button" id="pMinus" aria-label="Fewer">−</button><output id="pN">2</output><button type="button" id="pPlus" aria-label="More">+</button></span>
+            <span class="stepper"><button type="button" id="pMinus" aria-label="Fewer">&minus;</button><output id="pN">2</output><button type="button" id="pPlus" aria-label="More">+</button></span>
           </label>
           <label>Your name<input id="bName" autocomplete="name" required></label>
         </div>
-        <label>Anything else?<input id="bNote" placeholder="Birthday, canvas size, kids' ages…"></label>
+        <label>Your WhatsApp number<input id="bPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="072 123 4567"></label>
+        <label>Anything else?<input id="bNote" placeholder="Birthday, canvas size, kids' ages&hellip;"></label>
+        <div class="deposit" id="depBox" hidden><b>Groups of 6 or more</b> hold their table with a R100 deposit, taken off the bill on the day.</div>
+        <label class="check" id="remRow"><input type="checkbox" id="bRemind" checked><span>Send me a WhatsApp reminder the day before</span></label>
         <p class="book-warn" id="bWarn"></p>
-        <a class="btn solid wa" id="waBtn" href="https://wa.me/27695062420" target="_blank" rel="noopener">Send booking on WhatsApp</a>
-        <p class="small">Opens WhatsApp with your booking written out, ready to send to +27 69 506 2420.</p>
+        <button class="btn solid" type="submit">Confirm my booking</button>
+        <p class="small">Preview: bookings are saved in this browser only, so you can try the whole flow.</p>
       </form>
+      <div class="confirm" id="bConfirm" hidden></div>
+      <button class="owner-link" type="button" data-owner>See what the café sees &rarr;</button>
     </div>
     <div class="visit-side">
       <div class="map reveal" aria-label="Map of Prison Break Market">
@@ -354,6 +481,7 @@
     <svg class="foot-mark"><use href="#mark"/></svg>
     <p class="foot-big">Sip. <em>Create.</em> Connect.</p>
     <p class="small">Arts and Crafts Café · Prison Break Market, Johannesburg · © 2026</p>
+    <button class="owner-link" type="button" data-owner>Café owner view</button>
   </footer>
   <button class="drop" style="left:3%;top:30%" aria-label="Hidden paint drop"></button>
 </section>
@@ -362,5 +490,6 @@
 <script src="lib/three.min.js"></script>
 <script src="lib/lenis.min.js"></script>
 <script src="app.js"></script>
+<script src="features.js"></script>
 </body>
 </html>

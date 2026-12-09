@@ -64,7 +64,7 @@ $$('img[data-hide-on-error]').forEach(img=>{const bad=()=>{img.classList.add('er
 /* ---------- worlds ---------- */
 const worlds=$$('.world').map((el,i)=>({el,i,name:el.dataset.name,full:el.dataset.full,bg:el.dataset.bg,acc:el.dataset.acc,line:el.dataset.line,fg:getComputedStyle(el).getPropertyValue('--wfg').trim()||'#fff'}));
 const navLinks=$('#navLinks');
-navLinks.innerHTML=worlds.map(w=>`<button class="nl" data-go="${w.i}"><b>${String(w.i+1).padStart(2,'0')}</b><span>${esc(w.name)}</span></button>`).join('');
+navLinks.innerHTML=worlds.map(w=>`<button class="nl" data-go="${w.i}" title="${esc(w.name)}"><b>${String(w.i+1).padStart(2,'0')}</b><span>${esc(w.name)}</span></button>`).join('');
 // dripping edges: each room is painted over the bottom of the last one
 worlds.forEach((w,i)=>{
   if(!i)return;const prev=worlds[i-1].bg,R=rng(i*99);
@@ -183,8 +183,9 @@ function go(i){
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();
-  if(g.dataset.book)pickExp(g.dataset.book);
-  go(+g.dataset.go);
+  if(g.dataset.book&&window.pickExp)window.pickExp(g.dataset.book);
+  const v=g.dataset.go,idx=isNaN(+v)?worlds.findIndex(w=>w.el.id===v):+v;
+  if(idx>=0)go(idx);
 });
 guide.addEventListener('click',()=>go(cur>=worlds.length-1?0:cur+1));
 guide.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();guide.click()}});
@@ -487,9 +488,6 @@ $('#noteForm').addEventListener('submit',e=>{
 renderBoard();
 
 /* ---------- booking + hours ---------- */
-const EXP=[['Canvas painting','Pick a size, blank or with a design to follow'],['Sip & Paint','Paint side by side with your crew'],['Paint by number','Match the numbers, watch it appear'],['Tote bags & fabric','Paint a bag you will actually use'],['Masks, pencil cases & piggy banks','Small, fun and quick to finish'],['Kids, colouring & slime','Colouring books, slime art, cardboard art']];
-$('#expList').insertAdjacentHTML('beforeend',EXP.map(([n,d],i)=>`<label><input type="radio" name="exp" value="${esc(n)}" ${i?'':'checked'}><span>${esc(n)}<small>${esc(d)}</small></span></label>`).join(''));
-function pickExp(n){const tmp=document.createElement('textarea');tmp.innerHTML=n;n=tmp.value;const r=$$('input[name=exp]').find(x=>x.value===n);if(r)r.checked=true;updWA()}
 const HOURS={3:[9,15],4:[9,15],5:[9,15],6:[9,16],0:[10,16]};
 const DAYN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const hh=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');
@@ -499,38 +497,6 @@ $('#hoursList').innerHTML=[[3,'Wednesday – Friday'],[6,'Saturday'],[0,'Sunday'
   if(h&&t>=h[0]&&t<h[1]){el.textContent=`Open now · until ${hh(h[1])}`;el.classList.add('open')}
   else if(h&&t<h[0])el.textContent=`Opens today at ${hh(h[0])}`;
   else{let d=(now.getDay()+1)%7,k=1;while(!HOURS[d]){d=(d+1)%7;k++}el.textContent=`Opens ${k===1?'tomorrow':DAYN[d]} at ${hh(HOURS[d][0])}`}})();
-const bDate=$('#bDate'),bTime=$('#bTime'),pad=n=>String(n).padStart(2,'0');
-const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-bDate.min=ymd(now);
-let nd=new Date(now);while(!HOURS[nd.getDay()]||(nd.getDay()===now.getDay()&&now.getHours()>=HOURS[nd.getDay()][1]-1)){nd.setDate(nd.getDate()+1)}
-bDate.value=ymd(nd);
-let people=2;
-function fillTimes(){
-  const[y,m,d]=bDate.value.split('-').map(Number),day=new Date(y,m-1,d).getDay(),h=HOURS[day],w=$('#bWarn');
-  if(!h){bTime.innerHTML='<option value="">Closed</option>';w.textContent='Monday and Tuesday aren’t on the opening hours, so pick Wednesday to Sunday.';return}
-  w.textContent='';const opts=[];for(let t=h[0];t<=h[1]-1;t+=.5)opts.push(hh(t));
-  const keep=bTime.value;bTime.innerHTML=opts.map(o=>`<option${o===keep?' selected':''}>${o}</option>`).join('');
-}
-function updWA(){
-  const exp=($('input[name=exp]:checked')||{}).value||'',v=bDate.value;let when='';
-  if(v){const[y,m,d]=v.split('-').map(Number);when=new Date(y,m-1,d).toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
-  const name=$('#bName').value.trim(),note=$('#bNote').value.trim();
-  let msg=`Hi Arts and Crafts Café! I'd like to book:\n• ${exp}\n• ${when}${bTime.value?' at '+bTime.value:''}\n• ${people} ${people===1?'person':'people'}`;
-  if(name)msg+=`\nName: ${name}`;if(note)msg+=`\nNote: ${note}`;
-  $('#waBtn').href='https://wa.me/27695062420?text='+encodeURIComponent(msg);
-}
-bDate.addEventListener('change',()=>{fillTimes();updWA()});
-['input','change'].forEach(t=>$('#book').addEventListener(t,updWA));
-$('#pMinus').addEventListener('click',()=>{people=Math.max(1,people-1);$('#pN').textContent=people;updWA()});
-$('#pPlus').addEventListener('click',()=>{people=Math.min(40,people+1);$('#pN').textContent=people;updWA()});
-$('#waBtn').addEventListener('click',e=>{
-  const w=$('#bWarn');
-  if(!$('#bName').value.trim()){e.preventDefault();w.textContent='Add your name so the café knows who’s coming.';$('#bName').focus();return}
-  if(!bTime.value){e.preventDefault();w.textContent='Pick a day the café is open (Wednesday to Sunday).';return}
-  const r=e.currentTarget.getBoundingClientRect();splash(r.left+r.width/2,r.top,'#d9a441',160);
-});
-fillTimes();updWA();
-
 /* ---------- hidden paint drops + colour room ---------- */
 const drops=$$('.drop');let found=0;$('#dropT').textContent=drops.length;
 drops.forEach(d=>d.addEventListener('click',e=>{
@@ -545,6 +511,12 @@ function openSecret(){$('#secret').classList.add('on');sc.width=innerWidth;sc.he
 function closeSecret(){$('#secret').classList.remove('on');if(lenis&&started)lenis.start()}
 $('#secretClose').addEventListener('click',closeSecret);
 sc.addEventListener('pointerdown',e=>{const x=sc.getContext('2d'),p=new Path2D(splatPath(Math.random()*1e9)),s=.6+Math.random()*1.4;x.save();x.translate(e.clientX,e.clientY);x.rotate(Math.random()*6);x.scale(s,s);x.translate(-100,-100);x.fillStyle=PAL[Math.floor(Math.random()*7)];x.globalAlpha=.92;x.fill(p);x.restore()});
+
+/* ---------- shared with features.js ---------- */
+window.ACC={$,$$,esc,splash,paintArt,shade,rng,io,HOURS,hh,DAYN,PAL,gSay,guide,
+  say(t){gSay.textContent=t;guide.classList.remove('quiet');clearTimeout(quietT);quietT=setTimeout(()=>guide.classList.add('quiet'),7000)},
+  goId(id){const i=worlds.findIndex(w=>w.el.id===id);if(i>=0)go(i)},
+  lock(on){if(!lenis)return;if(on)lenis.stop();else if(started)lenis.start()}};
 
 /* ---------- go ---------- */
 function rafLoop(t){if(lenis)lenis.raf(t);requestAnimationFrame(rafLoop)}
