@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-world="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arts and Crafts Café — Sip, Create, Connect</title>
+<meta name="description" content="Arts and Crafts Café at Prison Break Market, Johannesburg. Paint on canvas, tote bags, masks and more. Sip and paint, paint by number, no pressure, no rules.">
+<meta name="theme-color" content="#17161c">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#b86b2e"/><stop offset=".5" stop-color="#e3a15c"/><stop offset="1" stop-color="#9a5521"/></linearGradient>
+    <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8b8f99"/><stop offset=".45" stop-color="#f3f5f8"/><stop offset="1" stop-color="#7c808a"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="96" fill="var(--mk-bg,#17161c)"/>
+      <path id="arcT" d="M28 100a72 72 0 0 1 144 0" fill="none"/>
+      <path id="arcB" d="M22 104a78 78 0 0 0 156 0" fill="none"/>
+      <text font-family="Manrope" font-weight="800" font-size="15.5" letter-spacing="3.5" fill="var(--mk-fg,#fff)"><textPath href="#arcT" startOffset="50%" text-anchor="middle">ARTS &amp; CRAFTS</textPath></text>
+      <text font-family="Manrope" font-weight="600" font-size="10" letter-spacing="3" fill="var(--mk-fg,#fff)"><textPath href="#arcB" startOffset="50%" text-anchor="middle">SIP · CREATE · CONNECT</textPath></text>
+      <path d="M62 96h76l-7 52q-2 12-14 12H83q-12 0-14-12z" fill="var(--mk-fg,#fff)"/>
+      <path d="M136 104q22 0 20 18t-24 18" fill="none" stroke="var(--mk-fg,#fff)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M66 112q20-12 36 0t34-4" fill="none" stroke="#d4878a" stroke-width="9" stroke-linecap="round"/>
+      <path d="M70 128q18-8 30 2t30-2" fill="none" stroke="#d9a441" stroke-width="7" stroke-linecap="round"/>
+      <path d="M86 88q-10-14 4-26t2-24M110 88q-10-14 4-26t2-24" fill="none" stroke="var(--mk-fg,#fff)" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <g transform="rotate(38 140 60)"><rect x="135" y="18" width="10" height="44" rx="4" fill="#e3a15c"/><rect x="134" y="60" width="12" height="10" fill="#cfd3da"/><path d="M134 70h12q0 16-6 24q-6-8-6-24z" fill="#5b7bb0"/></g>
+    </symbol>
+    <symbol id="cafe-word" viewBox="0 0 200 50"><text x="100" y="40" text-anchor="middle" font-family="Rubik Wet Paint" font-size="42" fill="currentColor">CAFÉ</text></symbol>
+  </defs>
+</svg>
+
+<!-- ================= LOADER ================= -->
+<div id="loader">
+  <div class="ld-strokes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <span class="ld-c tl">PRISON BREAK MARKET<br>SHED 3 · SHOP 14</span>
+  <span class="ld-c tr">GLENFERNESS<br>JOHANNESBURG</span>
+  <span class="ld-c bl">WED – SUN</span>
+  <span class="ld-c br">NO PRESSURE<br>NO RULES</span>
+  <div class="ld-wrap">
+    <div class="ld-jar" aria-hidden="true">
+      <svg viewBox="0 0 120 140"><defs><clipPath id="jarclip"><path d="M18 30h84v92q0 12-12 12H30q-12 0-12-12z"/></clipPath></defs>
+        <g clip-path="url(#jarclip)"><rect id="jarFill" x="0" y="140" width="120" height="140" fill="#d4878a"/><path id="jarWave" d="M0 0q15-8 30 0t30 0 30 0 30 0v20H0z" fill="#d4878a"/></g>
+        <path d="M18 30h84v92q0 12-12 12H30q-12 0-12-12z" fill="none" stroke="#fff" stroke-width="4"/>
+        <rect x="12" y="18" width="96" height="14" rx="4" fill="#fff"/></svg>
+    </div>
+    <div class="ld-pct" id="ldPct">000</div>
+    <p class="ld-name">Arts &amp; Crafts <em>Café</em></p>
+    <p class="ld-line" id="ldLine">MIXING THE PAINT</p>
+    <button class="btn solid ld-go" id="enter">Step into the studio</button>
+  </div>
+</div>
+
+<!-- ================= GLOBAL LAYERS ================= -->
+<canvas id="trail" aria-hidden="true"></canvas>
+<div id="cur" aria-hidden="true"></div>
+<div id="splats" aria-hidden="true"></div>
+<canvas id="wipe" aria-hidden="true"></canvas>
+<div id="progress"><i></i></div>
+
+<nav class="nav glass" id="nav" aria-label="Rooms of the studio">
+  <a class="nav-logo" href="#home" data-go="0" aria-label="Home"><svg><use href="#mark"/></svg></a>
+  <div class="nav-links" id="navLinks"></div>
+  <button class="nav-book" data-go="8">Book</button>
+</nav>
+
+<aside class="hud" aria-hidden="true">
+  <div class="hud-no" id="hudNo">01</div>
+  <div class="hud-name" id="hudName">THE FRONT DOOR</div>
+</aside>
+<button class="drops glass" id="dropsBtn" title="Hidden paint drops: find them all">
+  <svg viewBox="0 0 20 26"><path d="M10 1C10 1 2 12 2 17a8 8 0 0 0 16 0C18 12 10 1 10 1z" fill="currentColor"/></svg>
+  <span><b id="dropN">0</b>/<i id="dropT">7</i></span>
+</button>
+<div id="toast"><small id="toastS">ROOM 01</small><strong id="toastT">Home</strong></div>
+
+<!-- the brush that walks you through -->
+<svg id="lane" aria-hidden="true"><path id="laneBg"/><path id="lanePaint"/></svg>
+<div id="guide" role="button" tabindex="0" aria-label="Your paintbrush guide. Click to go to the next room.">
+  <div class="g-bubble"><b>YOUR BRUSH · GUIDE</b><p id="gSay">Hi! I'm your brush. Scroll, and I'll paint the way.</p><small id="gNext">CLICK ME → NEXT ROOM</small></div>
+  <div class="g-brush">
+    <svg viewBox="0 0 60 260">
+      <path d="M22 4q8-4 16 0l4 146H18z" fill="url(#wood)"/>
+      <rect x="20" y="36" width="20" height="10" fill="var(--acc)"/>
+      <path d="M16 148h28l2 38H14z" fill="url(#metal)"/>
+      <path d="M16 156h28M15 168h30" stroke="#6d717b" stroke-width="1.5"/>
+      <path class="g-bristle" d="M14 184h32q4 34-16 72q-20-38-16-72z"/>
+      <path d="M22 190q2 26 8 50" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+    <i class="g-drip"></i>
+  </div>
+</div>
+
+<div id="lightbox" role="dialog" aria-label="Photo"><div class="lb-in"><div id="lbMedia"></div><p id="lbCap"></p><button class="btn solid" id="lbClose">Close</button></div></div>
+<div id="secret" role="dialog" aria-label="Secret room">
+  <canvas id="secretCanvas"></canvas>
+  <div class="sec-card glass">
+    <h2>The colour room</h2>
+    <p>You found all seven drops. You've got an artist's eye. Tap anywhere to splatter your own masterpiece.</p>
+    <button class="btn solid" id="secretClose">Back to the studio</button>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ================= 01 HOME ================= -->
+<section class="world w-home" id="home" data-name="Home" data-full="THE FRONT DOOR" data-bg="#17161c" data-acc="#d4878a"
+  data-line="Hi, I'm your brush! Scroll and I'll paint the way. Every room is a new colour. Click me to jump ahead.">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="home-fallback" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="home-ui">
+    <div class="home-logo">
+      <img class="orig-logo" src="https://artsandcraftscafe.co.za/wp-content/uploads/2026/06/Arts-and-Crafts-Cafe-Full-Logo.webp" alt="Arts and Crafts Café logo" data-hide-on-error>
+      <svg class="new-logo"><use href="#mark"/></svg>
+    </div>
+    <h1 class="home-title" aria-label="Sip. Create. Connect.">
+      <span class="ht ht1">Sip.</span><span class="ht ht2"><em>Create.</em></span><span class="ht ht3">Connect.</span>
+    </h1>
+    <p class="home-sub">A creative escape at Prison Break Market. Paint on a canvas, a tote bag, a wooden mask or whatever you like. A calm, welcoming space for grown-ups and children alike, whether you’re a beginner or you’ve painted for years. <em>No pressure, no rules.</em></p>
+    <div class="home-cta">
+      <button class="btn solid" data-go="8">Book a session</button>
+      <button class="btn ghost" data-go="1">Walk the studio</button>
+    </div>
+  </div>
+  <div class="scrollcue">Scroll · the brush will lead<i></i></div>
+  <button class="drop" style="left:6%;top:22%" aria-label="Hidden paint drop"></button>
+</section>
+
+<!-- ================= 02 STUDIO ================= -->
+<section class="world w-studio" id="studio" data-name="The Studio" data-full="THE STUDIO" data-bg="#f6f3ee" data-acc="#5b7bb0"
+  data-line="This is the studio. Paint, brushes and a good vibe are on the house. You just bring yourself.">
+  <div class="wrap studio-grid">
+    <div class="studio-text">
+      <p class="eyebrow reveal">The studio</p>
+      <h2 class="big reveal">No pressure.<br><em class="paint-u">No rules.</em></h2>
+      <p class="reveal">Arts and Crafts Café is a safe haven for anyone who wants to make something. Walk in, pick what you want to paint (a canvas, a tote bag, a wooden mask, a pencil case, a colouring book) and we'll give you the paint, the brushes and a seat at the table.</p>
+      <p class="reveal">Come alone and switch off. Bring a friend, a date or the whole crew. Grown-ups can switch off with a coffee and a canvas while the kids paint at the same table, in a space that’s calm, clean and easy for every age.</p>
+      <ul class="chips reveal">
+        <li>Beginners welcome</li><li>Families and kids</li><li>Solo or groups</li><li>All paint supplied</li><li>Pay in store</li>
+      </ul>
+    </div>
+    <div class="studio-pics">
+      <figure class="polaroid p1 reveal" data-tilt><div class="ph" data-src="https://artsandcraftscafe.co.za/wp-content/uploads/2026/06/pexels-anete-lusina-31280580-681x1024.jpg" data-seed="11" data-alt="Painting at the café"></div><i class="tape"></i></figure>
+      <figure class="polaroid p2 reveal" data-tilt><div class="ph" data-src="https://artsandcraftscafe.co.za/wp-content/uploads/2026/06/pexels-tati-alves-661988314-19129134-683x1024.jpg" data-seed="23" data-alt="Brushes and paint"></div><i class="tape"></i></figure>
+      <svg class="splat-deco s1" viewBox="0 0 200 200"><path data-splat fill="#e6d3bd"/></svg>
+    </div>
+  </div>
+  <blockquote class="quote reveal">
+    <canvas class="quote-bg" aria-hidden="true"></canvas>
+    <p>“The purpose of art is washing the dust of daily life off our souls.”</p>
+    <cite>Pablo Picasso</cite>
+  </blockquote>
+  <div class="wrap marks reveal">
+    <div class="mark-card">
+      <svg class="mark-big"><use href="#mark"/></svg>
+      <div>
+        <h3>A new mark, if you want one</h3>
+        <p>A new logo study for the café: a coffee cup filled with paint, a brush dipping in and steam that curls like a brushstroke. It can sit beside the original logo, or replace it only if you love it.</p>
+      </div>
+    </div>
+  </div>
+  <button class="drop" style="right:9%;top:16%" aria-label="Hidden paint drop"></button>
+</section>
+
+<!-- ================= 03 PAINT ON ANYTHING ================= -->
+<section class="world w-any" id="anything" data-name="Paint on Anything" data-full="PAINT ON ANYTHING" data-bg="#e9e4db" data-acc="#c97b5a"
+  data-line="Your turn! Pick a tote, a mask or a piggy bank and paint on it. Then come do the real thing at Shed 3.">
+  <div class="wrap">
+    <p class="eyebrow reveal">Paint on anything</p>
+    <h2 class="big reveal">If it holds still,<br><em>we’ll paint it.</em></h2>
+    <p class="lede reveal">Canvas is just the start. Pick something below and try it right here. Drag to paint.</p>
+    <div class="studio-toy reveal">
+      <div class="toy-items" id="toyItems" role="tablist" aria-label="Pick something to paint"></div>
+      <div class="toy-stage">
+        <canvas id="toyCanvas" width="800" height="800" aria-label="Painting area"></canvas>
+        <div class="toy-price" id="toyPrice"></div>
+      </div>
+      <div class="toy-tools">
+        <div class="swatches" id="toySw" aria-label="Paint colours"></div>
+        <label class="size">Brush <input type="range" id="toySize" min="6" max="60" value="22"></label>
+        <div class="toy-btns">
+          <button class="btn ink" id="toySplat">Splatter</button>
+          <button class="btn ghost-d" id="toyUndo">Undo</button>
+          <button class="btn ghost-d" id="toyClear">Start over</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>Canvas · Tote bags · Wooden masks · Pencil cases · Piggy banks · Fabric · Slime art · Colouring books · Cardboard art · Canvas · Tote bags · Wooden masks · Pencil cases · Piggy banks · Fabric · Slime art · Colouring books · Cardboard art ·&nbsp;</div></div>
+  <button class="drop" style="left:4%;top:60%" aria-label="Hidden paint drop"></button>
+</section>
+
+<!-- ================= 04 SIP & PAINT ================= -->
+<section class="world w-sip" id="sip" data-name="Sip &amp; Paint" data-full="SIP &amp; PAINT" data-bg="#241c22" data-acc="#d4878a"
+  data-line="Sip and paint. Bring the crew, pour something nice, and paint the evening away. The glass fills as you scroll.">
+  <div class="wrap sip-grid">
+    <div class="sip-glass" aria-hidden="true">
+      <svg viewBox="0 0 240 420" id="glassSvg">
+        <defs><clipPath id="bowl"><path d="M40 30h160q8 110-80 170Q32 140 40 30z"/></clipPath></defs>
+        <g clip-path="url(#bowl)"><rect id="wine" x="0" y="200" width="240" height="200" fill="#8c2f45"/><path id="wineTop" d="M0 0q20-6 40 0t40 0 40 0 40 0 40 0 40 0v14H0z" fill="#a5435a"/></g>
+        <path d="M40 30h160q8 110-80 170Q32 140 40 30z" fill="rgba(255,255,255,.08)" stroke="#e9dfe2" stroke-width="3"/>
+        <path d="M60 50q-4 60 30 110" stroke="#fff" stroke-opacity=".5" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M120 200v160" stroke="#e9dfe2" stroke-width="5"/>
+        <ellipse cx="120" cy="372" rx="62" ry="12" fill="none" stroke="#e9dfe2" stroke-width="4"/>
+        <g class="sip-brush"><rect x="150" y="-60" width="10" height="150" rx="4" fill="url(#wood)" transform="rotate(18 155 15)"/><path d="M172 74l14 4-12 34-10-6z" fill="#d4878a" transform="rotate(18 155 15)"/></g>
+      </svg>
+      <div class="bubbles"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="sip-text">
+      <p class="eyebrow reveal">Sip &amp; paint</p>
+      <h2 class="big reveal">Pour. Paint.<br><em>Repeat.</em></h2>
+      <p class="reveal">Sip, create, connect. Pull a few tables together, pour something nice and paint side by side. Birthdays, girls' days, date days, team days. Everybody leaves with something they made.</p>
+      <div class="sip-steps reveal">
+        <div><b>Pick</b><span>a canvas size, blank or with a printed design to follow</span></div>
+        <div><b>Pour</b><span>settle in, get comfy, no rush</span></div>
+        <div><b>Paint</b><span>the café supplies every colour and brush</span></div>
+      </div>
+      <p class="small reveal">Planning a group? Ask about group sessions when you book.</p>
+      <button class="btn solid reveal" data-book="Sip &amp; Paint" data-go="8">Book a sip &amp; paint</button>
+    </div>
+  </div>
+  <button class="drop" style="right:6%;bottom:12%" aria-label="Hidden paint drop"></button>
+</section>
+
+<!-- ================= 05 PAINT BY NUMBER ================= -->
+<section class="world w-pbn" id="numbers" data-name="Paint by Number" data-full="PAINT BY NUMBER" data-bg="#f6f3ee" data-acc="#7fa08a"
+  data-line="Paint by number! Pick a colour, then tap every space with its number. Can you finish the picture?">
+  <div class="wrap pbn-grid">
+    <div class="pbn-text">
+      <p class="eyebrow reveal">Paint by number</p>
+      <h2 class="big reveal">Every colour<br><em>has a number.</em></h2>
+      <p class="reveal">Not sure where to start? Paint by number does the planning for you. Match the number, fill the space, and watch a picture appear. Perfect for kids, for calm afternoons, and for anyone who says “I can't paint.”</p>
+      <p class="reveal">Try one here. Pick a colour, then tap the spaces with its number.</p>
+      <div class="pbn-meter reveal"><span id="pbnTxt">0 of 0 spaces painted</span><i><b id="pbnBar"></b></i></div>
+      <div class="pbn-btns reveal"><button class="btn solid" id="pbnHint">Show me</button><button class="btn ghost" id="pbnReset">Clear it</button></div>
+    </div>
+    <div class="pbn-board reveal">
+      <svg viewBox="0 0 400 300" id="pbn" role="img" aria-label="Paint by number picture"></svg>
+      <div class="pbn-sw" id="pbnSw"></div>
+      <div class="pbn-done" id="pbnDone"><b>Masterpiece!</b><span>Now come and do a real one at Shed 3.</span></div>
+    </div>
+  </div>
+  <button class="drop" style="left:48%;top:8%" aria-label="Hidden paint drop"></button>
+</section>
+
+<!-- ================= 06 PRICES ================= -->
+<section class="world w-price" id="prices" data-name="Prices" data-full="THE PRICE WALL" data-bg="#17161c" data-acc="#d9a441"
+  data-line="The price wall. Every canvas is hung to scale. Paint supplies are included in every price.">
+  <div class="wrap">
+    <p class="eyebrow reveal">Prices</p>
+    <h2 class="big reveal">Pick your <em>size.</em></h2>
+    <p class="lede reveal">All paint supplies for your session are included. You pay in store. Sizes are in centimetres, and every canvas below is hung to scale.</p>
+    <div class="art-toggle reveal" role="group" aria-label="Canvas type">
+      <button class="on" data-art="1">With art <small>printed design to follow</small></button>
+      <button data-art="0">Without art <small>blank canvas</small></button>
+    </div>
+    <div class="canvas-wall" id="canvasWall"></div>
+    <h3 class="sub reveal">Paint on something else</h3>
+    <div class="pegboard" id="pegboard"></div>
+    <p class="small reveal">Extras are priced without printed art.</p>
+  </div>
+  <button class="drop" style="right:4%;top:40%" aria-label="Hidden paint drop"></button>
+</section>
+
+<!-- ================= 07 GALLERY ================= -->
+<section class="world w-gal" id="gallery" data-name="Gallery" data-full="THE DRYING LINE" data-bg="#e9e4db" data-acc="#d4878a"
+  data-line="The drying line. Fresh work hangs here. Tap a picture to see it bigger.">
+  <div class="wrap">
+    <p class="eyebrow reveal">Gallery</p>
+    <h2 class="big reveal">Fresh off <em>the easel.</em></h2>
+  </div>
+  <div class="line-wrap">
+    <svg class="string" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q500 60 1000 10" stroke="#1c1b22" stroke-opacity=".5" stroke-width="1.5" fill="none"/></svg>
+    <div class="drying" id="drying"></div>
+  </div>
+  <div class="wrap gal-nav"><button class="btn ghost" id="galPrev" aria-label="Previous">←</button><button class="btn ghost" id="galNext" aria-label="Next">→</button></div>
+  <button class="drop" style="left:12%;bottom:8%" aria-label="Hidden paint drop"></button>
+</section>
+
+<!-- ================= 08 GUEST WALL ================= -->
+<section class="world w-wall" id="wall" data-name="Guest Wall" data-full="THE GUEST WALL" data-bg="#f6f3ee" data-acc="#5b7bb0"
+  data-line="The guest wall. Leave a note about your visit and pin it up with the others.">
+  <div class="wrap">
+    <p class="eyebrow reveal">Reviews</p>
+    <h2 class="big reveal">Leave your <em>mark.</em></h2>
+    <p class="lede reveal">Been to the café? Pin a note to the wall and tell the next person what to paint.</p>
+    <div class="wall-grid">
+      <form class="note-form reveal" id="noteForm">
+        <label>Your name<input id="nName" maxlength="40" required autocomplete="name"></label>
+        <label>What did you paint, and how was it?<textarea id="nText" maxlength="240" rows="4" required></textarea></label>
+        <div class="note-colours" id="noteCols" role="radiogroup" aria-label="Note colour"></div>
+        <button class="btn solid" type="submit">Pin it to the wall</button>
+        <p class="small">In this preview, notes stay in your own browser. On the live site they'd go to the café to approve.</p>
+      </form>
+      <div class="board" id="board" aria-live="polite"></div>
+    </div>
+  </div>
+  <button class="drop" style="right:20%;top:10%" aria-label="Hidden paint drop"></button>
+</section>
+
+<!-- ================= 09 VISIT & BOOK ================= -->
+<section class="world w-visit" id="visit" data-name="Visit &amp; Book" data-full="VISIT &amp; BOOK" data-bg="#17161c" data-acc="#d9a441"
+  data-line="Last stop! Build your booking and send it straight to the café on WhatsApp. See you at Shed 3.">
+  <div class="wrap visit-grid">
+    <div>
+      <p class="eyebrow reveal">Visit &amp; book</p>
+      <h2 class="big reveal">Save your <em>seat.</em></h2>
+      <form class="book" id="book">
+        <fieldset class="exp" id="expList"><legend>What would you like to do?</legend></fieldset>
+        <div class="row2">
+          <label>Day<input type="date" id="bDate" required></label>
+          <label>Time<select id="bTime"></select></label>
+        </div>
+        <div class="row2">
+          <label>How many people?
+            <span class="stepper"><button type="button" id="pMinus" aria-label="Fewer">−</button><output id="pN">2</output><button type="button" id="pPlus" aria-label="More">+</button></span>
+          </label>
+          <label>Your name<input id="bName" autocomplete="name" required></label>
+        </div>
+        <label>Anything else?<input id="bNote" placeholder="Birthday, canvas size, kids' ages…"></label>
+        <p class="book-warn" id="bWarn"></p>
+        <a class="btn solid wa" id="waBtn" href="https://wa.me/27695062420" target="_blank" rel="noopener">Send booking on WhatsApp</a>
+        <p class="small">Opens WhatsApp with your booking written out, ready to send to +27 69 506 2420.</p>
+      </form>
+    </div>
+    <div class="visit-side">
+      <div class="map reveal" aria-label="Map of Prison Break Market">
+        <svg viewBox="0 0 400 280" id="mapSvg">
+          <rect width="400" height="280" fill="#201f26"/>
+          <path d="M0 210h400M120 0v280" stroke="#2b2a32" stroke-width="26"/>
+          <path d="M0 210h400M120 0v280" stroke="#5a5870" stroke-width="2" stroke-dasharray="10 10"/>
+          <g fill="#2a2938" stroke="#4a4860"><rect x="150" y="40" width="70" height="140" rx="4"/><rect x="235" y="40" width="70" height="140" rx="4"/><rect x="320" y="40" width="64" height="140" rx="4"/><rect x="20" y="40" width="80" height="60" rx="4"/></g>
+          <rect x="235" y="40" width="70" height="140" rx="4" fill="#d9a441" opacity=".16"/>
+          <g font-family="Manrope" font-weight="800" font-size="11" fill="#9b99b5"><text x="185" y="118" text-anchor="middle">SHED 2</text><text x="352" y="118" text-anchor="middle">SHED 4</text><text x="60" y="76" text-anchor="middle">PARKING</text><text x="200" y="230" text-anchor="middle" fill="#6d6b85">MACMILLAN RD</text></g>
+          <text x="270" y="170" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="11" fill="#d9a441">SHED 3</text>
+          <g class="pin"><path d="M270 120c-14 0-24-10-24-23s10-24 24-24 24 11 24 24-10 23-24 23z" fill="#d4878a"/><path d="M262 116l8 22 8-22z" fill="#d4878a"/><circle cx="270" cy="97" r="9" fill="#fff"/></g>
+        </svg>
+        <span class="map-tag">Shop 14 · Shed 3</span>
+      </div>
+      <address class="addr reveal">
+        <b>Prison Break Market</b><br>Shed 3, Shop 14<br>10 MacMillan Rd, Glenferness AH<br>Johannesburg, 2191<br>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Prison+Break+Market+Glenferness+Johannesburg" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+      </address>
+      <div class="hours reveal"><h3>Opening hours <span id="openNow"></span></h3><ul id="hoursList"></ul></div>
+      <div class="contact reveal">
+        <p>WhatsApp or call <a href="https://wa.me/27695062420" target="_blank" rel="noopener">+27 69 506 2420</a></p>
+        <p>Email <a href="mailto:info@artsandcraftscafe.co.za">info@artsandcraftscafe.co.za</a></p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot">
+    <svg class="foot-mark"><use href="#mark"/></svg>
+    <p class="foot-big">Sip. <em>Create.</em> Connect.</p>
+    <p class="small">Arts and Crafts Café · Prison Break Market, Johannesburg · © 2026</p>
+  </footer>
+  <button class="drop" style="left:3%;top:30%" aria-label="Hidden paint drop"></button>
+</section>
+</main>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
